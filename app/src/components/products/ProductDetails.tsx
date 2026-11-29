@@ -74,19 +74,12 @@ export default function ProductDetails({ product }: { product: StorefrontProduct
       setFeedback({ ok: false, message: cartText("errors.stock") });
       return;
     }
-    const productPath = `/${locale}/products/${product.slug}`;
-    if (cart.unauthenticated) {
-      router.push(`/sign-in?returnTo=${encodeURIComponent(productPath)}`);
-      return;
-    }
     submitting.current = true;
     try {
       const result = await cart.addItem(product.slug, selected.id, quantity, product.id);
       if (result.ok) {
         setFeedback({ ok: true, message: t("addedToCart") });
         if (buyNow) router.push("/checkout");
-      } else if (result.error === "unauthorized") {
-        router.push(`/sign-in?returnTo=${encodeURIComponent(productPath)}`);
       } else {
         setFeedback({ ok: false, message: cartText(`errors.${result.error}`) });
       }
