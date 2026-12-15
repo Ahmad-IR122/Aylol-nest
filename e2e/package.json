@@ -1,0 +1,27 @@
+{
+  "name": "aylol-nest-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end test automation for the Aylol Nest storefront (Playwright)",
+  "scripts": {
+    "test": "playwright test --project=chromium --project=mobile-chrome --project=api",
+    "test:all": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:mobile": "playwright test --project=mobile-chrome --project=mobile-safari",
+    "test:api": "playwright test --project=api",
+    "test:smoke": "playwright test --grep @smoke --project=chromium --project=api",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:ui": "playwright test --ui",
+    "test:local": "cross-env BASE_URL=http://localhost:3000 playwright test --project=chromium --project=api",
+    "report": "playwright show-report",
+    "install:browsers": "playwright install --with-deps",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^22.10.0",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.7.0"
+  }
+}
