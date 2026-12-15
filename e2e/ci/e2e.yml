@@ -1,0 +1,57 @@
+name: Aylol Nest E2E
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Site to test"
+        default: "https://aylol-nest.vercel.app"
+      projects:
+        description: "Playwright projects (space separated)"
+        default: "chromium mobile-chrome api"
+  workflow_run:
+    workflows: ["Aylol Nest Deploy"]
+    types: [completed]
+  schedule:
+    - cron: "17 4 * * *" # daily health check
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ./e2e
+    env:
+      BASE_URL: ${{ github.event.inputs.base_url || 'https://aylol-nest.vercel.app' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+
+      - name: Run tests
+        run: |
+          PROJECTS="${{ github.event.inputs.projects || 'chromium mobile-chrome api' }}"
+          ARGS=""
+          for p in $PROJECTS; do ARGS="$ARGS --project=$p"; done
+          npx playwright test $ARGS
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 14
