@@ -19,7 +19,7 @@ type CategoryFormModalProps = {
 };
 
 const inputClass =
-  "w-full min-w-0 rounded-xl border border-[#e8ddd7] dark:border-[#3a3431] bg-white dark:bg-[#171717] px-4 py-3 text-base md:text-sm text-[#352d2b] dark:text-[#f5efec] placeholder:text-[#817571] dark:placeholder:text-[#aaa09b] outline-none transition focus:border-[#a97872] dark:focus:border-[#d4a39b] focus:ring-2 focus:ring-[#a97872]/15 dark:focus:ring-[#d4a39b]/30";
+  "w-full min-w-0 rounded-xl border border-[#e8ddd7] dark:border-[#3a3431] bg-white dark:bg-[#171717] px-4 py-3 text-base md:text-sm text-[#352d2b] dark:text-[#f5efec] placeholder:text-[#6B5F5B] dark:placeholder:text-[#aaa09b] outline-none transition focus:border-[#a97872] dark:focus:border-[#d4a39b] focus:ring-2 focus:ring-[#a97872]/15 dark:focus:ring-[#d4a39b]/30";
 
 export default function CategoryFormModal({
   locale,
@@ -64,7 +64,7 @@ export default function CategoryFormModal({
             onClick={onClose}
             disabled={saving}
             aria-label={t("إغلاق", "Close")}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-[#817571] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a97872] disabled:opacity-50 dark:text-[#aaa09b] dark:hover:bg-[#3a3431] dark:focus-visible:outline-[#d4a39b]"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2 text-[#6B5F5B] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a97872] disabled:opacity-50 dark:text-[#aaa09b] dark:hover:bg-[#3a3431] dark:focus-visible:outline-[#d4a39b]"
           >
             <X size={21} />
           </button>
@@ -121,7 +121,7 @@ export default function CategoryFormModal({
               className={inputClass}
             />
 
-            <span className="block text-xs text-[#817571] dark:text-[#aaa09b]">
+            <span className="block text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
               {t(
                 "معرّف فريد للتصنيف، يُستخدم في رابط الصفحة. مثال: kids-clothing",
                 "A unique identifier used in the category URL. Example: kids-clothing",
@@ -183,7 +183,7 @@ export default function CategoryFormModal({
                 ))}
               </select>
 
-              <span className="block text-xs text-[#817571] dark:text-[#aaa09b]">
+              <span className="block text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                 {t(
                   "اتركه فارغًا إذا كان التصنيف رئيسيًا.",
                   "Leave empty if this is a main category.",
@@ -206,7 +206,7 @@ export default function CategoryFormModal({
                 className={inputClass}
               />
 
-              <span className="block text-xs text-[#817571] dark:text-[#aaa09b]">
+              <span className="block text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                 {t("الأرقام الأصغر تظهر أولًا.", "Lower numbers appear first.")}
               </span>
             </label>

@@ -10,9 +10,9 @@ export default async function ProductNotFound() {
         className="mb-6 size-12 text-[#a97872] dark:text-[#d4a39b]"
         aria-hidden="true"
       />
-      <p className="text-sm text-[#817571] dark:text-[#aaa09b]">404</p>
+      <p className="text-sm text-[#6B5F5B] dark:text-[#aaa09b]">404</p>
       <h1 className="mt-3 text-3xl font-semibold">{t("notFoundTitle")}</h1>
-      <p className="mt-4 max-w-md leading-7 text-[#817571] dark:text-[#aaa09b]">
+      <p className="mt-4 max-w-md leading-7 text-[#6B5F5B] dark:text-[#aaa09b]">
         {t("notFoundDescription")}
       </p>
       <Link

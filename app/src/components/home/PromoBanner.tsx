@@ -20,7 +20,7 @@ export default function PromoBanner() {
         />
 
         <div className="relative mx-auto flex min-h-[380px] max-w-2xl flex-col items-center justify-center px-6 py-16 text-center">
-          <span className="mb-5 text-xs font-semibold tracking-[0.25em] text-[#8A7B6B] dark:text-[#C9B8A4]">
+          <span className="mb-5 text-xs font-semibold tracking-[0.25em] text-[#6B5D4F] dark:text-[#C9B8A4]">
             {t.bannerEyebrow}
           </span>
 
@@ -28,7 +28,7 @@ export default function PromoBanner() {
             {t.bannerTitle}
           </h2>
 
-          <p className="mt-5 max-w-lg leading-8 text-[#76685B] dark:text-[#C9B8A4]">
+          <p className="mt-5 max-w-lg leading-8 text-[#6B5D4F] dark:text-[#C9B8A4]">
             {t.bannerDescription}
           </p>
 

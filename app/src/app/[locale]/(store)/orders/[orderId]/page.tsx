@@ -47,7 +47,7 @@ export default async function OrderDetailsPage({ params }: Props) {
             <p className="mt-2 font-semibold">
               <bdi>{order.orderNumber}</bdi>
             </p>
-            <p className="mt-1 text-sm text-[#817571] dark:text-[#aaa09b]">
+            <p className="mt-1 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
               {format.dateTime(order.createdAt, { dateStyle: "long" })}
             </p>
           </div>
@@ -78,10 +78,10 @@ export default async function OrderDetailsPage({ params }: Props) {
                     <p className="font-semibold wrap-anywhere">
                       {item.name?.[language] || item.sku}
                     </p>
-                    <p className="mt-1 text-sm text-[#817571] dark:text-[#aaa09b]">
+                    <p className="mt-1 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
                       {t("size")}: <bdi>{item.size}</bdi> · {t("color")}: {item.color?.[language]}
                     </p>
-                    <p className="mt-1 text-sm text-[#817571] dark:text-[#aaa09b]">
+                    <p className="mt-1 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
                       {t("quantity", { count: item.quantity })} · {t("unitPrice")}:{" "}
                       <bdi>{currency(item.unitPrice)}</bdi>
                     </p>
@@ -128,7 +128,7 @@ export default async function OrderDetailsPage({ params }: Props) {
             </section>
             <section className="rounded-2xl border border-[#eee5e0] bg-white p-5 sm:p-6 dark:border-[#3a3431] dark:bg-[#292524]">
               <h2 className="text-xl font-semibold">{t("shippingTitle")}</h2>
-              <address className="mt-4 text-sm leading-7 text-[#817571] not-italic dark:text-[#aaa09b]">
+              <address className="mt-4 text-sm leading-7 text-[#6B5F5B] not-italic dark:text-[#aaa09b]">
                 {address.fullName}
                 <br />
                 <bdi>{address.phone}</bdi>
@@ -157,7 +157,7 @@ export default async function OrderDetailsPage({ params }: Props) {
               {(order.customerNotes || address.notes) && (
                 <div className="mt-4 border-t border-[#eee5e0] pt-4 text-sm dark:border-[#3a3431]">
                   <h3 className="font-semibold">{t("notes")}</h3>
-                  <p className="mt-2 wrap-anywhere whitespace-pre-wrap text-[#817571] dark:text-[#aaa09b]">
+                  <p className="mt-2 wrap-anywhere whitespace-pre-wrap text-[#6B5F5B] dark:text-[#aaa09b]">
                     {order.customerNotes || address.notes}
                   </p>
                 </div>

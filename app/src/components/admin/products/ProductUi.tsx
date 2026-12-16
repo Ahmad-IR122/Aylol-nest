@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 
 export const panelClass =
   "rounded-2xl border border-[#eee5e0] bg-white dark:border-[#3a3431] dark:bg-[#292524]";
-export const mutedClass = "text-[#817571] dark:text-[#aaa09b]";
+export const mutedClass = "text-[#6B5F5B] dark:text-[#aaa09b]";
 export const inputClass =
   "min-h-11 w-full min-w-0 rounded-xl border border-[#eee5e0] bg-white px-3 py-2 text-sm text-[#352d2b] outline-none focus-visible:ring-2 focus-visible:ring-[#a97872] disabled:opacity-50 dark:border-[#3a3431] dark:bg-[#211e1c] dark:text-[#f5efec]";
 export const primaryClass =

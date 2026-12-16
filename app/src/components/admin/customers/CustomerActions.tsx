@@ -191,7 +191,7 @@ export default function CustomerActions({
           </div>
         </form>
       )}
-      <p className="mt-4 text-xs text-[#817571] dark:text-[#aaa09b]">{t("contactNote")}</p>
+      <p className="mt-4 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">{t("contactNote")}</p>
       <AlertDialog
         open={deleteOpen}
         onOpenChange={(open) => {
@@ -204,7 +204,7 @@ export default function CustomerActions({
         >
           <AlertDialogHeader className="place-items-start text-start sm:place-items-start sm:text-start">
             <AlertDialogTitle className="font-semibold">{t("deleteCustomer")}</AlertDialogTitle>
-            <AlertDialogDescription className="text-[#817571] dark:text-[#aaa09b]">
+            <AlertDialogDescription className="text-[#6B5F5B] dark:text-[#aaa09b]">
               {t("confirmDelete")}
             </AlertDialogDescription>
           </AlertDialogHeader>

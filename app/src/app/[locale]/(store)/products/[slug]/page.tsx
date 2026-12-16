@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: Props) {
       <div className="mx-auto max-w-7xl">
         <nav
           aria-label={t("breadcrumb")}
-          className="mb-7 text-xs text-[#817571] sm:mb-10 dark:text-[#aaa09b]"
+          className="mb-7 text-xs text-[#6B5F5B] sm:mb-10 dark:text-[#aaa09b]"
         >
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <li>
@@ -114,7 +114,7 @@ export default async function ProductPage({ params }: Props) {
           className="mt-12 grid gap-7 border-t border-[#eee5e0] pt-8 lg:mt-20 lg:grid-cols-[1fr_2fr] lg:gap-20 lg:pt-12 dark:border-[#3a3431]"
         >
           <div>
-            <p className="text-xs font-semibold text-[#a97872] ltr:tracking-[0.16em] dark:text-[#d4a39b]">
+            <p className="text-xs font-semibold text-[#8F5F59] ltr:tracking-[0.16em] dark:text-[#d4a39b]">
               AYLOL NEST
             </p>
             <h2 className="mt-3 text-2xl font-semibold">{t("information")}</h2>
@@ -128,7 +128,7 @@ export default async function ProductPage({ params }: Props) {
                   className="size-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
                 />
               </summary>
-              <p className="pb-6 text-sm leading-8 wrap-anywhere whitespace-pre-line text-[#817571] dark:text-[#aaa09b]">
+              <p className="pb-6 text-sm leading-8 wrap-anywhere whitespace-pre-line text-[#6B5F5B] dark:text-[#aaa09b]">
                 {product.description[language] || t("noDescription")}
               </p>
             </details>
@@ -140,7 +140,7 @@ export default async function ProductPage({ params }: Props) {
                   className="size-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
                 />
               </summary>
-              <div className="pb-6 text-sm text-[#817571] dark:text-[#aaa09b]">
+              <div className="pb-6 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
                 {sizes.length ? (
                   <>
                     <ul className="flex flex-wrap gap-2">
@@ -168,7 +168,7 @@ export default async function ProductPage({ params }: Props) {
                   className="size-4 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
                 />
               </summary>
-              <div className="pb-6 text-sm text-[#817571] dark:text-[#aaa09b]">
+              <div className="pb-6 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
                 {delivery.length === 0 && <p>{t("deliveryUnavailable")}</p>}
                 <dl className="space-y-3">
                   {delivery.map(({ slug, name, shippingFee }) => (
@@ -200,7 +200,7 @@ export default async function ProductPage({ params }: Props) {
             className="mt-12 border-t border-[#eee5e0] pt-10 lg:mt-20 lg:pt-14 dark:border-[#3a3431]"
           >
             <div className="mb-8">
-              <p className="mb-3 text-xs font-semibold text-[#817571] ltr:tracking-[0.16em] dark:text-[#aaa09b]">
+              <p className="mb-3 text-xs font-semibold text-[#6B5F5B] ltr:tracking-[0.16em] dark:text-[#aaa09b]">
                 {t("relatedEyebrow")}
               </p>
               <h2 id="related-title" className="text-2xl font-semibold sm:text-3xl">
@@ -208,7 +208,7 @@ export default async function ProductPage({ params }: Props) {
               </h2>
             </div>
             {related.error ? (
-              <p role="status" className="text-sm text-[#817571] dark:text-[#aaa09b]">
+              <p role="status" className="text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
                 {t("relatedError")}
               </p>
             ) : (

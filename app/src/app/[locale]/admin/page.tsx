@@ -78,7 +78,7 @@ export default async function AdminDashboardPage() {
           <h1 className="mt-2 text-3xl font-bold text-[#352d2b] dark:text-[#f5efec]">
             {t("title")}
           </h1>
-          <p className="mt-2 text-[#817571] dark:text-[#aaa09b]">{t("description")}</p>
+          <p className="mt-2 text-[#6B5F5B] dark:text-[#aaa09b]">{t("description")}</p>
         </header>
         <section aria-label={t("summary")} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {cards.map(({ label, value, href, icon: Icon }) => {
@@ -88,7 +88,7 @@ export default async function AdminDashboardPage() {
                   <Icon size={24} aria-hidden="true" />
                   {href && <ArrowUpRight size={18} aria-hidden="true" />}
                 </div>
-                <p className="mt-5 text-sm text-[#817571] dark:text-[#aaa09b]">{label}</p>
+                <p className="mt-5 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{label}</p>
                 <p
                   className="mt-1 text-3xl font-bold text-[#352d2b] dark:text-[#f5efec]"
                   dir="auto"
@@ -117,7 +117,7 @@ export default async function AdminDashboardPage() {
             <h2 id="revenue-heading" className="text-xl font-bold">
               {t("revenueChart")}
             </h2>
-            <p className="mt-1 text-sm text-[#817571] dark:text-[#aaa09b]">
+            <p className="mt-1 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
               {t("deliveredRevenue")}
             </p>
             <div
@@ -140,14 +140,14 @@ export default async function AdminDashboardPage() {
                       height: `${Math.max((day.revenue / maxRevenue) * 100, day.revenue ? 4 : 1)}%`,
                     }}
                   />
-                  <span className="text-xs text-[#817571] dark:text-[#aaa09b]">
+                  <span className="text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                     {weekday.format(new Date(`${day.date}T12:00:00Z`))}
                   </span>
                 </div>
               ))}
             </div>
             {data.revenueDays.every((day) => day.revenue === 0) && (
-              <p className="mt-4 text-sm text-[#817571] dark:text-[#aaa09b]">{t("noRevenue")}</p>
+              <p className="mt-4 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("noRevenue")}</p>
             )}
           </section>
           <section className={panel} aria-labelledby="statuses-heading">
@@ -190,7 +190,7 @@ export default async function AdminDashboardPage() {
               </Link>
             </div>
             {data.recentOrders.length === 0 ? (
-              <p className="mt-6 text-sm text-[#817571] dark:text-[#aaa09b]">{t("noOrders")}</p>
+              <p className="mt-6 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("noOrders")}</p>
             ) : (
               <div className="mt-4 divide-y divide-[#eee5e0] dark:divide-[#3a3431]">
                 {data.recentOrders.map((order) => (
@@ -203,7 +203,7 @@ export default async function AdminDashboardPage() {
                       <p className="font-semibold" dir="ltr">
                         {order.orderNumber}
                       </p>
-                      <p className="text-[#817571] dark:text-[#aaa09b]">
+                      <p className="text-[#6B5F5B] dark:text-[#aaa09b]">
                         {order.customer} · {date.format(new Date(order.createdAt))}
                       </p>
                     </div>
@@ -211,7 +211,7 @@ export default async function AdminDashboardPage() {
                       <p className="font-semibold" dir="auto">
                         {currency.format(order.total)}
                       </p>
-                      <p className="text-[#817571] dark:text-[#aaa09b]">
+                      <p className="text-[#6B5F5B] dark:text-[#aaa09b]">
                         {t(`statuses.${order.status}`)}
                       </p>
                     </div>
@@ -233,7 +233,7 @@ export default async function AdminDashboardPage() {
               </Link>
             </div>
             {data.lowStock.length === 0 ? (
-              <p className="mt-6 text-sm text-[#817571] dark:text-[#aaa09b]">{t("noLowStock")}</p>
+              <p className="mt-6 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("noLowStock")}</p>
             ) : (
               <div className="mt-4 divide-y divide-[#eee5e0] dark:divide-[#3a3431]">
                 {data.lowStock.map((product) => (

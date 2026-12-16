@@ -41,9 +41,9 @@ export async function CategoryProductPage({
         <h1 className={`${description ? "mb-3" : "mb-10"} text-3xl font-bold md:text-4xl`}>
           {title}
         </h1>
-        {description && <p className="mb-10 text-[#8A7B6B] dark:text-[#C9B8A4]">{description}</p>}
+        {description && <p className="mb-10 text-[#6B5D4F] dark:text-[#C9B8A4]">{description}</p>}
         {data.error || data.products.length === 0 ? (
-          <p role="status" className="py-12 text-center text-[#8A7B6B] dark:text-[#C9B8A4]">
+          <p role="status" className="py-12 text-center text-[#6B5D4F] dark:text-[#C9B8A4]">
             {t(data.error ? "loadError" : page > 1 ? "noPage" : "empty")}
           </p>
         ) : (

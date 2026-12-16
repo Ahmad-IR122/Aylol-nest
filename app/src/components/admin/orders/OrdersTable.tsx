@@ -35,7 +35,7 @@ export default function OrdersTable({
   return (
     <div className="hidden overflow-x-auto lg:block">
       <table className="w-full min-w-[820px] text-start text-sm">
-        <thead className="bg-[#faf8f6] text-xs text-[#817571] dark:bg-[#211e1c] dark:text-[#aaa09b]">
+        <thead className="bg-[#faf8f6] text-xs text-[#6B5F5B] dark:bg-[#211e1c] dark:text-[#aaa09b]">
           <tr>
             {columns.map((column) => (
               <th key={column} scope="col" className="px-4 py-4 text-start font-medium">

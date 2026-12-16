@@ -56,20 +56,20 @@ export default function CategoriesTable({
       </div>
 
       {loading ? (
-        <p className="p-12 text-center text-[#817571] dark:text-[#aaa09b]">
+        <p className="p-12 text-center text-[#6B5F5B] dark:text-[#aaa09b]">
           {t("جاري التحميل...", "Loading...")}
         </p>
       ) : categories.length === 0 ? (
         <div className="flex flex-col items-center gap-3 p-12 text-center">
           <FolderTree size={40} className="text-[#c5a7a0] dark:text-[#d4a39b]" />
-          <p className="text-[#817571] dark:text-[#aaa09b]">
+          <p className="text-[#6B5F5B] dark:text-[#aaa09b]">
             {t("لا توجد تصنيفات بعد", "No categories yet")}
           </p>
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[850px] text-sm">
-            <thead className="bg-[#faf8f6] text-[#817571] dark:bg-[#171717] dark:text-[#aaa09b]">
+            <thead className="bg-[#faf8f6] text-[#6B5F5B] dark:bg-[#171717] dark:text-[#aaa09b]">
               <tr>
                 <th className="px-5 py-4 text-start">{t("التصنيف", "Category")}</th>
                 <th className="px-5 py-4 text-start">Slug</th>
@@ -92,7 +92,7 @@ export default function CategoriesTable({
                       <p className="font-semibold text-[#352d2b] dark:text-[#f5efec]">
                         {category.name[language]}
                       </p>
-                      <p className="mt-1 text-xs text-[#817571] dark:text-[#aaa09b]">
+                      <p className="mt-1 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                         {category.name[isArabic ? "en" : "ar"]}
                       </p>
                     </td>

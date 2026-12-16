@@ -43,7 +43,7 @@ export default function CartDrawer() {
       >
         <SheetHeader className="border-b border-[#eee5e0] p-6 pe-16 dark:border-[#3a3431]">
           <SheetTitle className="text-xl text-inherit">{t("title")}</SheetTitle>
-          <SheetDescription className="mt-1 text-[#817571] dark:text-[#aaa09b]">
+          <SheetDescription className="mt-1 text-[#6B5F5B] dark:text-[#aaa09b]">
             {t("count", { count: cart.count })}
           </SheetDescription>
         </SheetHeader>
@@ -136,7 +136,7 @@ export default function CartDrawer() {
                     >
                       {item.name[locale]}
                     </Link>
-                    <p className="mt-1 text-xs wrap-anywhere text-[#817571] dark:text-[#aaa09b]">
+                    <p className="mt-1 text-xs wrap-anywhere text-[#6B5F5B] dark:text-[#aaa09b]">
                       <bdi>{item.size}</bdi> · {item.color[locale]}
                     </p>
                     <p className="mt-2 text-sm font-semibold">
@@ -194,7 +194,7 @@ export default function CartDrawer() {
             <span>{t("subtotal")}</span>
             <bdi>{currency(subtotal)}</bdi>
           </div>
-          <p className="mt-2 text-xs leading-6 text-[#817571] dark:text-[#aaa09b]">
+          <p className="mt-2 text-xs leading-6 text-[#6B5F5B] dark:text-[#aaa09b]">
             {t("shippingExcluded")}
           </p>
           {cart.loading ||
@@ -219,7 +219,7 @@ export default function CartDrawer() {
           )}
           <p
             id="cart-checkout-message"
-            className="mt-3 text-xs leading-6 text-[#817571] dark:text-[#aaa09b]"
+            className="mt-3 text-xs leading-6 text-[#6B5F5B] dark:text-[#aaa09b]"
           >
             {t(
               cart.items.some((item) => !item.available) ? "checkoutStockWarning" : "checkoutHint",

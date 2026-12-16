@@ -118,7 +118,7 @@ export default function CategoriesManager({ locale }: CategoryManagerProps) {
         )}
 
         {detailsLoading && (
-          <p className="text-sm text-[#817571] dark:text-[#aaa09b]">
+          <p className="text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
             {locale === "ar" ? "جاري تحميل التفاصيل..." : "Loading details..."}
           </p>
         )}

@@ -9,7 +9,7 @@ export default function NewArrivals({ products, error }: StorefrontProducts) {
     <section className="bg-white px-6 py-20 md:py-24 dark:bg-[#1C1916]">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center">
-          <p className="mb-3 text-xs font-semibold text-[#8A7B6B] ltr:tracking-[0.2em] dark:text-[#C9B8A4]">
+          <p className="mb-3 text-xs font-semibold text-[#6B5D4F] ltr:tracking-[0.2em] dark:text-[#C9B8A4]">
             {t("arrivalsEyebrow")}
           </p>
 
@@ -17,11 +17,11 @@ export default function NewArrivals({ products, error }: StorefrontProducts) {
             {t("arrivalsTitle")}
           </h2>
 
-          <p className="mt-4 text-[#8A7B6B] dark:text-[#C9B8A4]">{t("arrivalsDescription")}</p>
+          <p className="mt-4 text-[#6B5D4F] dark:text-[#C9B8A4]">{t("arrivalsDescription")}</p>
         </div>
 
         {error || products.length === 0 ? (
-          <p role="status" className="py-8 text-center text-[#8A7B6B] dark:text-[#C9B8A4]">
+          <p role="status" className="py-8 text-center text-[#6B5D4F] dark:text-[#C9B8A4]">
             {t(error ? "loadError" : "empty")}
           </p>
         ) : (

@@ -54,7 +54,7 @@ export default function OrdersResults({
     return (
       <p
         role="status"
-        className="flex items-center gap-2 py-12 text-sm text-[#817571] dark:text-[#aaa09b]"
+        className="flex items-center gap-2 py-12 text-sm text-[#6B5F5B] dark:text-[#aaa09b]"
       >
         <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />
         {t("loading")}

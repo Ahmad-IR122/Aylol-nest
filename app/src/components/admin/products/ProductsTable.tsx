@@ -72,7 +72,7 @@ export default function ProductsTable({
             onClick={() => action(product)}
             title={t(label)}
             aria-label={`${t(label)}: ${product.name[language]}`}
-            className={`size-11 rounded-xl ${label === "delete" ? "text-red-600 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40" : "text-[#817571] hover:bg-[#faf1ee] dark:text-[#d4a39b] dark:hover:bg-[#3a3431]"}`}
+            className={`size-11 rounded-xl ${label === "delete" ? "text-red-600 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40" : "text-[#6B5F5B] hover:bg-[#faf1ee] dark:text-[#d4a39b] dark:hover:bg-[#3a3431]"}`}
           >
             <Icon size={18} />
           </Button>
@@ -146,7 +146,7 @@ export default function ProductsTable({
         <>
           <div className="hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[850px] text-start text-sm">
-              <thead className="bg-[#faf8f6] text-xs text-[#817571] dark:bg-[#211e1c] dark:text-[#aaa09b]">
+              <thead className="bg-[#faf8f6] text-xs text-[#6B5F5B] dark:bg-[#211e1c] dark:text-[#aaa09b]">
                 <tr>
                   {["image", "product", "category", "price", "inventory", "status", "actions"].map(
                     (column) => (

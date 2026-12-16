@@ -18,11 +18,11 @@ export default async function ComingSoon() {
       <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center">
         {/* Icon */}
         <div className="mb-8 flex h-20 w-20 items-center justify-center rounded-full border border-[#E8DED4] bg-white/70 shadow-sm dark:border-stone-700 dark:bg-stone-900">
-          <Sparkles size={32} strokeWidth={1.5} className="text-[#8A7B6B] dark:text-[#DCC2B5]" />
+          <Sparkles size={32} strokeWidth={1.5} className="text-[#6B5D4F] dark:text-[#DCC2B5]" />
         </div>
 
         {/* Small heading */}
-        <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-[#8A7B6B] uppercase dark:text-stone-400">
+        <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-[#6B5D4F] uppercase dark:text-stone-400">
           {t("eyebrow")}
         </p>
 
@@ -32,7 +32,7 @@ export default async function ComingSoon() {
         </h1>
 
         {/* Description */}
-        <p className="mb-10 max-w-md text-base leading-8 text-[#8A7B6B] dark:text-stone-400">
+        <p className="mb-10 max-w-md text-base leading-8 text-[#6B5D4F] dark:text-stone-400">
           {t("description")}
         </p>
 

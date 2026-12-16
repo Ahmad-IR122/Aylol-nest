@@ -38,7 +38,7 @@ export default async function Footer() {
               />
             </Link>
 
-            <p className="max-w-xs text-center text-sm leading-7 text-[#8A7B6B] md:text-start dark:text-stone-400">
+            <p className="max-w-xs text-center text-sm leading-7 text-[#6B5D4F] md:text-start dark:text-stone-400">
               {t("description")}
             </p>
 
@@ -85,7 +85,7 @@ export default async function Footer() {
                 <li key={item.label}>
                   <Link
                     href={`/${locale}${item.href}`}
-                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-[#8A7B6B] transition-colors hover:text-[#3B342D] dark:text-stone-400 dark:hover:text-white"
+                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-[#6B5D4F] transition-colors hover:text-[#3B342D] dark:text-stone-400 dark:hover:text-white"
                   >
                     {t(item.label)}
                   </Link>
@@ -103,7 +103,7 @@ export default async function Footer() {
                 <li key={item.label}>
                   <Link
                     href={`/${locale}${item.href}`}
-                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-[#8A7B6B] transition-colors hover:text-[#3B342D] dark:text-stone-400 dark:hover:text-white"
+                    className="inline-flex min-h-11 min-w-11 items-center text-sm text-[#6B5D4F] transition-colors hover:text-[#3B342D] dark:text-stone-400 dark:hover:text-white"
                   >
                     {t(item.label)}
                   </Link>
@@ -116,7 +116,7 @@ export default async function Footer() {
           <div className="flex flex-col items-center md:items-start">
             <h3 className="mb-6 text-sm font-semibold">{t("contact")}</h3>
 
-            <div className="flex flex-col items-center gap-4 text-sm text-[#8A7B6B] md:items-start dark:text-stone-400">
+            <div className="flex flex-col items-center gap-4 text-sm text-[#6B5D4F] md:items-start dark:text-stone-400">
               <div className="flex items-center justify-center gap-3 md:justify-start">
                 <Mail size={17} className="shrink-0" />
                 <span>support@aylolnest.com</span>
@@ -136,7 +136,7 @@ export default async function Footer() {
         </div>
 
         {/* Footer Bottom */}
-        <div className="mt-12 flex flex-col items-center justify-center gap-4 border-t border-[#DDD2C7] pt-6 text-center text-xs text-[#8A7B6B] md:flex-row md:justify-between md:text-start dark:border-stone-700 dark:text-stone-400">
+        <div className="mt-12 flex flex-col items-center justify-center gap-4 border-t border-[#DDD2C7] pt-6 text-center text-xs text-[#6B5D4F] md:flex-row md:justify-between md:text-start dark:border-stone-700 dark:text-stone-400">
           <p>
             © {new Date().getFullYear()} Aylol Nest. {t("rights")}
           </p>

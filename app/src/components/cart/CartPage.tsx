@@ -23,7 +23,7 @@ export default function CartPage() {
     >
       <div className="mx-auto max-w-6xl">
         <h1 className="text-3xl font-semibold sm:text-4xl">{t("title")}</h1>
-        <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">
+        <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
           {t("count", { count: cart.count })}
         </p>
         {cart.loading && (
@@ -88,7 +88,7 @@ export default function CartPage() {
                         >
                           {item.name[locale]}
                         </Link>
-                        <p className="mt-1 text-sm text-[#817571] dark:text-[#aaa09b]">
+                        <p className="mt-1 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
                           <bdi>{item.size}</bdi> · {item.color[locale]}
                         </p>
                         <p className="mt-2 text-sm">
@@ -158,7 +158,7 @@ export default function CartPage() {
                     <span>{t("subtotal")}</span>
                     <bdi>{currency(cart.subtotal)}</bdi>
                   </div>
-                  <p className="mt-2 text-xs leading-6 text-[#817571] dark:text-[#aaa09b]">
+                  <p className="mt-2 text-xs leading-6 text-[#6B5F5B] dark:text-[#aaa09b]">
                     {t("shippingExcluded")}
                   </p>
                   {cart.loading || cart.busy || cart.items.some((item) => !item.available) ? (
@@ -172,7 +172,7 @@ export default function CartPage() {
                   )}
                   <p
                     id="cart-page-checkout-note"
-                    className="mt-3 text-xs leading-6 text-[#817571] dark:text-[#aaa09b]"
+                    className="mt-3 text-xs leading-6 text-[#6B5F5B] dark:text-[#aaa09b]"
                   >
                     {t(
                       cart.items.some((item) => !item.available)

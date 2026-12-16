@@ -36,7 +36,7 @@ export default async function CustomerDetailsPage({
         </Link>
         <header>
           <h1 className="text-2xl font-semibold sm:text-3xl">{name}</h1>
-          <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">
+          <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
             {t("detailsDescription")}
           </p>
         </header>
@@ -48,7 +48,7 @@ export default async function CustomerDetailsPage({
             <Info label={t("phone")} value={customer.phone || "—"} />
             <Info label={t("registered")} value={date(customer.createdAt)} />
             <div>
-              <dt className="text-[#817571] dark:text-[#aaa09b]">{t("status")}</dt>
+              <dt className="text-[#6B5F5B] dark:text-[#aaa09b]">{t("status")}</dt>
               <dd className="mt-1">{t(customer.isActive ? "active" : "inactive")}</dd>
             </div>
           </dl>
@@ -82,7 +82,7 @@ export default async function CustomerDetailsPage({
                     <p className="font-semibold">
                       <bdi>{order.orderNumber}</bdi>
                     </p>
-                    <p className="mt-1 text-[#817571] dark:text-[#aaa09b]">
+                    <p className="mt-1 text-[#6B5F5B] dark:text-[#aaa09b]">
                       {date(order.createdAt)} · {ordersT(`statuses.${order.status}`)}
                     </p>
                   </div>
@@ -108,7 +108,7 @@ export default async function CustomerDetailsPage({
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[#817571] dark:text-[#aaa09b]">{label}</dt>
+      <dt className="text-[#6B5F5B] dark:text-[#aaa09b]">{label}</dt>
       <dd className="mt-1 wrap-anywhere">
         <bdi>{value}</bdi>
       </dd>
@@ -119,7 +119,7 @@ function Info({ label, value }: { label: string; value: string }) {
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-[#eee5e0] bg-white p-5 dark:border-[#3a3431] dark:bg-[#292524]">
-      <p className="text-sm text-[#817571] dark:text-[#aaa09b]">{label}</p>
+      <p className="text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{label}</p>
       <p className="mt-2 text-2xl font-semibold">
         <bdi>{value}</bdi>
       </p>

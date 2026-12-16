@@ -50,7 +50,7 @@ export default function CategoryDetailsModal({ category, categories, locale, onC
             type="button"
             onClick={onClose}
             aria-label={t("إغلاق", "Close")}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-[#817571] hover:bg-[#faf8f6] focus-visible:outline-2 focus-visible:outline-[#a97872] dark:text-[#aaa09b] dark:hover:bg-[#3a3431] dark:focus-visible:outline-[#d4a39b]"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-[#6B5F5B] hover:bg-[#faf8f6] focus-visible:outline-2 focus-visible:outline-[#a97872] dark:text-[#aaa09b] dark:hover:bg-[#3a3431] dark:focus-visible:outline-[#d4a39b]"
           >
             <X size={21} />
           </button>
@@ -59,7 +59,7 @@ export default function CategoryDetailsModal({ category, categories, locale, onC
         <div className="space-y-4">
           {fields.map(([label, value]) => (
             <div key={label} className="border-b border-[#f0e9e5] pb-3 dark:border-[#3a3431]">
-              <p className="mb-1 text-xs text-[#817571] dark:text-[#aaa09b]">{label}</p>
+              <p className="mb-1 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">{label}</p>
               <p className="text-sm font-medium wrap-anywhere text-[#352d2b] dark:text-[#f5efec]">
                 {value}
               </p>

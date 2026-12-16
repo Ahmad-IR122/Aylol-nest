@@ -101,7 +101,7 @@ export default function ProductDetails({ product }: { product: StorefrontProduct
       <div className="min-w-0 py-1 lg:py-5">
         <div className="mb-4 flex flex-wrap items-center gap-3 text-xs font-semibold">
           {product.category && (
-            <span className="text-[#817571] dark:text-[#aaa09b]">
+            <span className="text-[#6B5F5B] dark:text-[#aaa09b]">
               {product.category.name[locale]}
             </span>
           )}
@@ -129,14 +129,14 @@ export default function ProductDetails({ product }: { product: StorefrontProduct
             </bdi>
           </p>
           {selected?.compareAtPrice != null && selected.compareAtPrice > selected.price && (
-            <del className="text-base text-[#817571] dark:text-[#aaa09b]">
+            <del className="text-base text-[#6B5F5B] dark:text-[#aaa09b]">
               <bdi>{currency(selected.compareAtPrice)}</bdi>
             </del>
           )}
-          <span className="text-xs text-[#817571] dark:text-[#aaa09b]">{t("currency")}</span>
+          <span className="text-xs text-[#6B5F5B] dark:text-[#aaa09b]">{t("currency")}</span>
         </div>
         <p
-          className={`mt-4 inline-flex items-center gap-2 text-sm ${inStock ? "text-emerald-800 dark:text-emerald-300" : "text-[#817571] dark:text-[#aaa09b]"}`}
+          className={`mt-4 inline-flex items-center gap-2 text-sm ${inStock ? "text-emerald-800 dark:text-emerald-300" : "text-[#6B5F5B] dark:text-[#aaa09b]"}`}
         >
           <span
             className={`size-1.5 rounded-full ${inStock ? "bg-emerald-600 dark:bg-emerald-400" : "bg-stone-400"}`}
@@ -145,7 +145,7 @@ export default function ProductDetails({ product }: { product: StorefrontProduct
           {t(inStock ? "inStock" : "outOfStock")}
         </p>
         {product.description[locale] && (
-          <p className="mt-5 line-clamp-3 text-sm leading-7 whitespace-pre-line text-[#817571] dark:text-[#aaa09b]">
+          <p className="mt-5 line-clamp-3 text-sm leading-7 whitespace-pre-line text-[#6B5F5B] dark:text-[#aaa09b]">
             {product.description[locale]}
           </p>
         )}
@@ -174,7 +174,7 @@ export default function ProductDetails({ product }: { product: StorefrontProduct
               })}
             </div>
             {sizes.length === 0 && (
-              <p className="text-sm text-[#817571] dark:text-[#aaa09b]">{t("noVariants")}</p>
+              <p className="text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("noVariants")}</p>
             )}
           </fieldset>
 
@@ -209,7 +209,7 @@ export default function ProductDetails({ product }: { product: StorefrontProduct
               })}
             </div>
           </fieldset>
-          <p id="color-hint" className="-mt-3 text-xs leading-6 text-[#817571] dark:text-[#aaa09b]">
+          <p id="color-hint" className="-mt-3 text-xs leading-6 text-[#6B5F5B] dark:text-[#aaa09b]">
             {t(!size ? "chooseSizeFirst" : "unavailableOptions")}
           </p>
 
@@ -252,7 +252,7 @@ export default function ProductDetails({ product }: { product: StorefrontProduct
                 </button>
               </div>
             </div>
-            <div className="max-w-full text-sm text-[#817571] dark:text-[#aaa09b]" role="status">
+            <div className="max-w-full text-sm text-[#6B5F5B] dark:text-[#aaa09b]" role="status">
               {selected ? (
                 <>
                   <p>{t(stock > 0 ? "stockCount" : "outOfStock", { count: stock })}</p>
@@ -287,7 +287,7 @@ export default function ProductDetails({ product }: { product: StorefrontProduct
             </Button>
             <p
               id="checkout-message"
-              className="text-xs leading-6 text-[#817571] dark:text-[#aaa09b]"
+              className="text-xs leading-6 text-[#6B5F5B] dark:text-[#aaa09b]"
             >
               {t("buyNowCartHint")}
             </p>

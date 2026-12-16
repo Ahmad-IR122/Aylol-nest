@@ -96,14 +96,14 @@ export default function AdminSidebar({ locale, isOpen, onClose }: Props) {
           <div>
             <p className="text-xl font-bold text-[#a97872] dark:text-[#d4a39b]">Aylol Nest</p>
 
-            <p className="text-xs text-[#817571] dark:text-[#aaa09b]">Admin Panel</p>
+            <p className="text-xs text-[#6B5F5B] dark:text-[#aaa09b]">Admin Panel</p>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label={isArabic ? "إغلاق القائمة" : "Close menu"}
-            className="size-11 rounded-lg p-2 text-[#817571] transition-colors hover:bg-[#faf6f3] lg:hidden dark:text-[#aaa09b] dark:hover:bg-[#332d2a]"
+            className="size-11 rounded-lg p-2 text-[#6B5F5B] transition-colors hover:bg-[#faf6f3] lg:hidden dark:text-[#aaa09b] dark:hover:bg-[#332d2a]"
           >
             <X size={20} />
           </button>
