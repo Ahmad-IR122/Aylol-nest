@@ -161,7 +161,7 @@ export default function OrdersManager({
       <div className="mx-auto max-w-7xl space-y-6">
         <header>
           <h1 className="text-2xl font-semibold sm:text-3xl">{t("title")}</h1>
-          <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">{t("description")}</p>
+          <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("description")}</p>
         </header>
         {notice && (
           <p

@@ -15,7 +15,7 @@ export default function ProductError({
   return (
     <main className="flex min-h-[60vh] flex-col items-center justify-center bg-[#faf8f6] px-6 py-16 text-center text-[#352d2b] dark:bg-[#171717] dark:text-[#f5efec]">
       <h1 className="text-2xl font-semibold">{t("errorTitle")}</h1>
-      <p className="mt-4 max-w-md leading-7 text-[#817571] dark:text-[#aaa09b]">
+      <p className="mt-4 max-w-md leading-7 text-[#6B5F5B] dark:text-[#aaa09b]">
         {t("errorDescription")}
       </p>
       <Button

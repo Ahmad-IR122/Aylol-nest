@@ -183,7 +183,7 @@ export default function ShippingManager({ locale }: { locale: string }) {
             Aylol Nest / Admin
           </p>
           <h1 className="mt-2 text-3xl font-semibold">{t("title")}</h1>
-          <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">{t("description")}</p>
+          <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("description")}</p>
         </div>
         <Button type="button" onClick={addRegion} disabled={loading || creating || saving}>
           {t("addRegion")}
@@ -224,7 +224,7 @@ export default function ShippingManager({ locale }: { locale: string }) {
                     <h2 className="text-xl font-semibold">
                       {region.name[locale === "ar" ? "ar" : "en"]}
                     </h2>
-                    <p className="mt-1 text-xs text-[#817571] dark:text-[#aaa09b]">{region.slug}</p>
+                    <p className="mt-1 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">{region.slug}</p>
                   </div>
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-medium ${region.isActive ? "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-200" : "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"}`}
@@ -236,7 +236,7 @@ export default function ShippingManager({ locale }: { locale: string }) {
                   regionForm
                 ) : (
                   <div className="mt-5">
-                    <p className="text-sm text-[#817571] dark:text-[#aaa09b]">{t("fee")}</p>
+                    <p className="text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("fee")}</p>
                     <p className="mt-1 text-2xl font-semibold">
                       <bdi>
                         {format.number(region.shippingFee, {

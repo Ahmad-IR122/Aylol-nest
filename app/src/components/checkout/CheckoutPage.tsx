@@ -251,7 +251,7 @@ export default function CheckoutPage() {
           {t("backToCart")}
         </Link>
         <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">{t("title")}</h1>
-        <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">{t("description")}</p>
+        <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("description")}</p>
 
         {(cart.loading || cart.error) && !uncertain && (
           <div
@@ -433,7 +433,7 @@ export default function CheckoutPage() {
                       aria-invalid={!!fieldErrors.address}
                       className="min-h-28 rounded-xl border-[#eee5e0] bg-white p-4 dark:border-[#3a3431] dark:bg-[#292524]"
                     />
-                    <p className="text-xs text-[#817571] dark:text-[#aaa09b]">{t("addressHint")}</p>
+                    <p className="text-xs text-[#6B5F5B] dark:text-[#aaa09b]">{t("addressHint")}</p>
                     {fieldError("address")}
                   </div>
                   <div className={`${fieldClass} sm:col-span-2`}>
@@ -462,7 +462,7 @@ export default function CheckoutPage() {
                   />
                   <div className="flex-1">
                     <p className="font-semibold">{t("cashOnDelivery")}</p>
-                    <p className="mt-1 text-xs text-[#817571] dark:text-[#aaa09b]">
+                    <p className="mt-1 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                       {t("cashHint")}
                     </p>
                   </div>
@@ -490,7 +490,7 @@ export default function CheckoutPage() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold wrap-anywhere">{item.name[locale]}</p>
-                      <p className="mt-1 text-xs text-[#817571] dark:text-[#aaa09b]">
+                      <p className="mt-1 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                         <bdi>{item.size}</bdi> · {item.color[locale]} ·{" "}
                         {t("quantity", { count: item.quantity })}
                       </p>
@@ -518,7 +518,7 @@ export default function CheckoutPage() {
                   <bdi>{fee === null ? t("chooseRegion") : currency(summary.subtotal + fee)}</bdi>
                 </div>
               </div>
-              <p className="mt-3 text-xs leading-6 text-[#817571] dark:text-[#aaa09b]">
+              <p className="mt-3 text-xs leading-6 text-[#6B5F5B] dark:text-[#aaa09b]">
                 {t("estimateNotice")}
               </p>
               <Button

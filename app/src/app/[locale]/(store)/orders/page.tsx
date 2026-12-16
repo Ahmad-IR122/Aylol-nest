@@ -40,7 +40,7 @@ export default async function OrdersPage({ params, searchParams }: Props) {
     >
       <div className="mx-auto max-w-5xl">
         <h1 className="text-3xl font-semibold sm:text-4xl">{t("title")}</h1>
-        <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">{t("description")}</p>
+        <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("description")}</p>
         {orders.length === 0 && page === 1 ? (
           <div className="mt-8 flex flex-col items-center rounded-2xl border border-[#eee5e0] bg-white px-6 py-14 text-center dark:border-[#3a3431] dark:bg-[#292524]">
             <ShoppingBag className="size-10 text-[#a97872]" aria-hidden="true" />
@@ -66,13 +66,13 @@ export default async function OrdersPage({ params, searchParams }: Props) {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs text-[#817571] dark:text-[#aaa09b]">
+                      <p className="text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                         {t("orderNumber")}
                       </p>
                       <p className="mt-1 font-semibold">
                         <bdi>{order.orderNumber}</bdi>
                       </p>
-                      <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">
+                      <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
                         {format.dateTime(order.createdAt, { dateStyle: "medium" })}
                       </p>
                     </div>

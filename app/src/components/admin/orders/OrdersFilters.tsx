@@ -27,7 +27,7 @@ export default function OrdersFilters({
       <label className="block space-y-2 text-sm font-medium">
         <span>{t("search")}</span>
         <span className="relative block">
-          <Search className="absolute start-3 top-3.5 size-4 text-[#817571]" aria-hidden="true" />
+          <Search className="absolute start-3 top-3.5 size-4 text-[#6B5F5B]" aria-hidden="true" />
           <Input
             value={searchInput}
             onChange={(event) => onSearchChange(event.target.value)}

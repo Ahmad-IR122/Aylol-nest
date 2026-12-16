@@ -27,7 +27,8 @@ export function LanguageSwitcher({ onLanguageChange }: Props) {
       variant="ghost"
       size="sm"
       onClick={changeLanguage}
-      aria-label={locale === "ar" ? "Switch to English" : "التبديل إلى العربية"}
+      // The accessible name must contain the visible text (WCAG 2.5.3).
+      aria-label={locale === "ar" ? "Switch to English" : "عربي – التبديل إلى العربية"}
       className="min-h-11 min-w-11 px-2 font-bold lg:min-h-7 lg:min-w-0 lg:px-2.5"
     >
       {locale === "ar" ? "EN" : "عربي"}

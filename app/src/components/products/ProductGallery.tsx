@@ -73,7 +73,7 @@ export default function ProductGallery({
             <p
               aria-live="polite"
               aria-atomic="true"
-              className="rounded-full border border-[#eee5e0] bg-white/95 px-3 py-2 text-xs font-semibold text-[#817571] dark:border-[#3a3431] dark:bg-[#292524]/95 dark:text-[#aaa09b]"
+              className="rounded-full border border-[#eee5e0] bg-white/95 px-3 py-2 text-xs font-semibold text-[#6B5F5B] dark:border-[#3a3431] dark:bg-[#292524]/95 dark:text-[#aaa09b]"
             >
               {t("imageCounter", { current: currentIndex + 1, total: images.length })}
             </p>

@@ -43,7 +43,7 @@ export default function ProductImage({
       <div
         role="img"
         aria-label={`${alt} — ${placeholder}`}
-        className="flex h-full flex-col items-center justify-center gap-4 p-3 text-center text-[#8A7B6B] dark:text-[#C9B8A4]"
+        className="flex h-full flex-col items-center justify-center gap-4 p-3 text-center text-[#6B5D4F] dark:text-[#C9B8A4]"
       >
         <ImageOff className={compact ? "size-5" : "size-10"} aria-hidden="true" />
         {!compact && (

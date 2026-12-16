@@ -54,14 +54,14 @@ export default async function ConfirmationPage({ params }: Props) {
             aria-hidden="true"
           />
           <h1 className="mt-4 text-3xl font-semibold sm:text-4xl">{t("title")}</h1>
-          <p className="mt-3 text-sm leading-7 text-[#817571] dark:text-[#aaa09b]">
+          <p className="mt-3 text-sm leading-7 text-[#6B5F5B] dark:text-[#aaa09b]">
             {t("message")}
           </p>
           <p className="mt-5 text-sm font-semibold">{t("orderNumber")}</p>
           <p className="mt-1 text-xl font-bold tracking-wide">
             <bdi>{order.orderNumber}</bdi>
           </p>
-          <p className="mt-3 text-xs text-[#817571] dark:text-[#aaa09b]">
+          <p className="mt-3 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
             {format.dateTime(order.createdAt, { dateStyle: "medium" })}
           </p>
         </div>
@@ -91,7 +91,7 @@ export default async function ConfirmationPage({ params }: Props) {
                     <p className="font-semibold wrap-anywhere">
                       {item.name?.[language] || item.sku}
                     </p>
-                    <p className="mt-1 text-sm text-[#817571] dark:text-[#aaa09b]">
+                    <p className="mt-1 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
                       <bdi>{item.size}</bdi> · {item.color?.[language] || ""} ·{" "}
                       {t("quantity", { count: item.quantity })}
                     </p>
@@ -123,7 +123,7 @@ export default async function ConfirmationPage({ params }: Props) {
             <p className="mt-5 text-sm font-semibold">{t("cashOnDelivery")}</p>
             <div className="mt-5 border-t border-[#eee5e0] pt-5 text-sm dark:border-[#3a3431]">
               <h3 className="font-semibold">{t("deliveryTitle")}</h3>
-              <p className="mt-2 leading-6 text-[#817571] dark:text-[#aaa09b]">
+              <p className="mt-2 leading-6 text-[#6B5F5B] dark:text-[#aaa09b]">
                 {order.shippingAddress.fullName}
                 <br />
                 <bdi>{order.shippingAddress.phone}</bdi>

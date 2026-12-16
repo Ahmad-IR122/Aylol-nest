@@ -41,7 +41,7 @@ export default async function CustomersPage({
       <div className="mx-auto max-w-7xl space-y-6">
         <header>
           <h1 className="text-2xl font-semibold sm:text-3xl">{t("title")}</h1>
-          <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">{t("description")}</p>
+          <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("description")}</p>
         </header>
         <form
           action={`/${locale}/admin/customers`}
@@ -102,7 +102,7 @@ export default async function CustomersPage({
             </div>
             <div className="hidden overflow-x-auto lg:block">
               <table className="w-full min-w-[900px] text-sm">
-                <thead className="bg-[#faf8f6] text-xs text-[#817571] dark:bg-[#211e1c] dark:text-[#aaa09b]">
+                <thead className="bg-[#faf8f6] text-xs text-[#6B5F5B] dark:bg-[#211e1c] dark:text-[#aaa09b]">
                   <tr>
                     {(
                       [
@@ -234,15 +234,15 @@ function CustomerCard({
       </p>
       <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
         <div>
-          <dt className="text-[#817571] dark:text-[#aaa09b]">{t("registered")}</dt>
+          <dt className="text-[#6B5F5B] dark:text-[#aaa09b]">{t("registered")}</dt>
           <dd>{date(customer.createdAt)}</dd>
         </div>
         <div>
-          <dt className="text-[#817571] dark:text-[#aaa09b]">{t("totalOrders")}</dt>
+          <dt className="text-[#6B5F5B] dark:text-[#aaa09b]">{t("totalOrders")}</dt>
           <dd>{customer.totalOrders}</dd>
         </div>
         <div>
-          <dt className="text-[#817571] dark:text-[#aaa09b]">{t("totalSpent")}</dt>
+          <dt className="text-[#6B5F5B] dark:text-[#aaa09b]">{t("totalSpent")}</dt>
           <dd>
             <bdi>{money(customer.totalSpent)}</bdi>
           </dd>

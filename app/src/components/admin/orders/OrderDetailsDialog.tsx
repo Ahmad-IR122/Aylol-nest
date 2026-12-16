@@ -137,7 +137,7 @@ export default function OrderDetailsDialog({
                       <p className="font-semibold wrap-anywhere">
                         {item.name?.[language] || item.sku}
                       </p>
-                      <p className="mt-1 text-[#817571] dark:text-[#aaa09b]">
+                      <p className="mt-1 text-[#6B5F5B] dark:text-[#aaa09b]">
                         <bdi>{item.size}</bdi> · {item.color?.[language] || ""} · {item.sku}
                       </p>
                       <p className="mt-1">
@@ -195,18 +195,18 @@ export default function OrderDetailsDialog({
                 </Button>
               </div>
               {orderStatusTransitions[detail.status].length === 0 && (
-                <p className="mt-2 text-xs text-[#817571] dark:text-[#aaa09b]">
+                <p className="mt-2 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                   {t("terminalStatus")}
                 </p>
               )}
               {detail.status === "processing" && (
-                <p className="mt-2 text-xs text-[#817571] dark:text-[#aaa09b]">
+                <p className="mt-2 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                   {t("shippedNoCancel")}
                 </p>
               )}
               {detail.paymentStatus !== "unpaid" &&
                 orderStatusTransitions[detail.status].includes("cancelled") && (
-                  <p className="mt-2 text-xs text-[#817571] dark:text-[#aaa09b]">
+                  <p className="mt-2 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                     {t("paidNoCancel")}
                   </p>
                 )}

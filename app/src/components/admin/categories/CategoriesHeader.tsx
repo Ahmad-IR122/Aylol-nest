@@ -21,7 +21,7 @@ export default function CategoriesHeader({ locale, onAdd }: CategoriesHeaderProp
           {isArabic ? "إدارة التصنيفات" : "Categories Management"}
         </h1>
 
-        <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">
+        <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
           {isArabic
             ? "إضافة وتنظيم تصنيفات المنتجات في المتجر."
             : "Create and organize your store categories."}

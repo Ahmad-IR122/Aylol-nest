@@ -24,7 +24,7 @@ export default async function AdminContactPage({ params, searchParams }: Props) 
       <div className="mx-auto max-w-5xl space-y-6">
         <header>
           <h1 className="text-2xl font-semibold sm:text-3xl">{t("title")}</h1>
-          <p className="mt-2 text-sm text-[#817571] dark:text-[#aaa09b]">{t("description")}</p>
+          <p className="mt-2 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">{t("description")}</p>
         </header>
         {data.messages.length === 0 ? (
           <p className="rounded-2xl border border-[#eee5e0] bg-white p-8 text-center dark:border-[#3a3431] dark:bg-[#292524]">
@@ -40,7 +40,7 @@ export default async function AdminContactPage({ params, searchParams }: Props) 
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h2 className="text-lg font-semibold break-words">{item.subject}</h2>
-                    <p className="mt-1 text-sm text-[#817571] dark:text-[#aaa09b]">
+                    <p className="mt-1 text-sm text-[#6B5F5B] dark:text-[#aaa09b]">
                       {item.fullName} · <bdi>{item.email}</bdi>
                     </p>
                   </div>
@@ -50,7 +50,7 @@ export default async function AdminContactPage({ params, searchParams }: Props) 
                     {t(item.status)}
                   </span>
                 </div>
-                <p className="mt-3 text-xs text-[#817571] dark:text-[#aaa09b]">
+                <p className="mt-3 text-xs text-[#6B5F5B] dark:text-[#aaa09b]">
                   {format.dateTime(item.createdAt, {
                     dateStyle: "medium",
                     timeStyle: "short",

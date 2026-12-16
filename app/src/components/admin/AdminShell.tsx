@@ -44,7 +44,7 @@ export default function AdminShell({ children, locale }: Props) {
                 {isArabic ? "إدارة المتجر" : "Store Management"}
               </h2>
 
-              <p className="hidden text-xs text-[#817571] sm:block dark:text-[#aaa09b]">
+              <p className="hidden text-xs text-[#6B5F5B] sm:block dark:text-[#aaa09b]">
                 Aylol Nest
               </p>
             </div>

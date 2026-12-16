@@ -27,14 +27,14 @@ export default function StoreBenefits() {
           >
             <Icon
               aria-hidden="true"
-              className="mt-0.5 size-6 shrink-0 text-[#8A7B6B] sm:mt-0 sm:size-7 dark:text-[#C9B8A4]"
+              className="mt-0.5 size-6 shrink-0 text-[#6B5D4F] sm:mt-0 sm:size-7 dark:text-[#C9B8A4]"
               strokeWidth={1.7}
             />
             <div className="min-w-0">
               <h3 className="text-sm leading-snug font-bold text-[#3B342D] sm:text-base dark:text-[#F8F6F1]">
                 {t(`${key}Title`)}
               </h3>
-              <p className="mt-1 text-xs leading-snug text-[#76685B] sm:text-sm dark:text-[#C9B8A4]">
+              <p className="mt-1 text-xs leading-snug text-[#6B5D4F] sm:text-sm dark:text-[#C9B8A4]">
                 {t(`${key}Subtitle`)}
               </p>
             </div>

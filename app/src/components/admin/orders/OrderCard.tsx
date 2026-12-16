@@ -36,7 +36,7 @@ export default function OrderCard({
       <p className="mt-3">
         {order.shippingAddress.fullName} · <bdi>{order.shippingAddress.phone}</bdi>
       </p>
-      <p className="mt-1 text-[#817571] dark:text-[#aaa09b]">{date(order.createdAt)}</p>
+      <p className="mt-1 text-[#6B5F5B] dark:text-[#aaa09b]">{date(order.createdAt)}</p>
       <p className="mt-2 font-semibold">
         <bdi>{currency(order.total - (order.shippingFee ?? 0))}</bdi> ·{" "}
         {t(`paymentStatuses.${order.paymentStatus}`)}
