@@ -25,6 +25,7 @@ On Windows PowerShell set variables like this: `$env:BASE_URL="http://localhost:
 | `npm run test:smoke` | Only tests tagged `@smoke` (fast health check) |
 | `npm run test:mobile` | Pixel 7 + iPhone 14 |
 | `npm run test:api` | HTTP API only (no browser) |
+| `npm run test:admin` | Admin dashboard, signed in (needs the admin env vars below) |
 | `npm run test:headed` | Chromium with a visible browser |
 | `npm run test:ui` | Playwright UI mode (watch, time-travel debugging) |
 | `npm run test:local` | Against `http://localhost:3000` (run `npm run dev` in `app/` first) |
@@ -48,6 +49,7 @@ Run a single file or test: `npx playwright test tests/checkout.spec.ts -g "Jerus
 | `theme.spec.ts` | Dark-mode toggle, persistence across reloads and pages |
 | `auth.spec.ts` | Clerk sign-in / sign-up, protected `/orders`, `/account`, `/admin/*` redirect guests, bad credentials |
 | `api.spec.ts` | Health, shipping schema, guest cart, checkout + contact validation, every admin endpoint returns 401/403, webhook rejects unsigned calls |
+| `admin.spec.ts` | Signed-in admin: every admin page in EN/AR, sidebar, overview totals, order search / status filter / pager / details dialog, product form, customer details, shipping. Read-only |
 | `mobile.spec.ts` | Mobile menu behaviour, no horizontal overflow from 320px to 1440px, 44px tap targets |
 | `a11y.spec.ts` | axe-core WCAG 2.1 AA scan on key pages, keyboard reachability, focus indicator |
 | `seo.spec.ts` | Single h1, meta description, alt text, favicon, unique product titles, load timing |
@@ -96,9 +98,35 @@ e2e/
 | `E2E_PRODUCT_SLUG` / `E2E_PRODUCT_NAME` | `demo-newborn-sets-striped` / `Striped Newborn Two-Piece Set` | Product used by cart + checkout flows |
 | `E2E_PLACE_REAL_ORDER` | unset | Enables the real-order test |
 | `E2E_SEND_REAL_CONTACT` | unset | Enables the real contact-form test |
+| `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD` | unset | Admin test account; admin tests are skipped without them |
 
 If the demo catalogue changes, point `E2E_PRODUCT_SLUG` at any product with at least
 one in-stock size/colour.
+
+## Admin dashboard tests
+
+The `admin` project signs in once (`tests/admin.setup.ts`), saves the session to
+`.auth/admin.json` (gitignored) and reuses it for `tests/admin.spec.ts`.
+
+1. Create a **dedicated test user** in Clerk with a password. Don't use a personal account.
+   While the site runs Clerk development keys, give it an email containing `+clerk_test`
+   (for example `admin+clerk_test@example.com`): Clerk then accepts the code `424242`
+   for any email-verification step, so the test never needs an inbox.
+2. Set that user's `role` to `"admin"` in the MongoDB `users` collection.
+3. Put the credentials in `e2e/.env` (gitignored, loaded automatically):
+   ```
+   E2E_ADMIN_EMAIL=admin+clerk_test@example.com
+   E2E_ADMIN_PASSWORD=...
+   ```
+   In CI, add them as repository secrets with the same names.
+4. Run `npm run test:admin`.
+
+Using an account with a real inbox instead? Run the sign-in once with a visible browser and
+type the emailed code yourself; the saved session is then reused until it expires:
+`$env:E2E_ADMIN_MANUAL_CODE="1"; npx playwright test --project=admin --headed --retries=0`
+
+The admin tests only read: they open forms and dialogs but never save, edit, delete or
+change an order status, so they are safe against production.
 
 ## CI
 

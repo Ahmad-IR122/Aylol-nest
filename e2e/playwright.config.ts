@@ -1,4 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
+import dotenv from "dotenv";
+
+import { ADMIN_STATE } from "./utils/admin";
+
+// Load e2e/.env (gitignored) for local runs; CI passes real env vars.
+dotenv.config({ path: `${__dirname}/.env`, quiet: true });
 
 /**
  * Aylol Nest end-to-end test configuration.
@@ -11,6 +17,9 @@ const BASE_URL = process.env.BASE_URL ?? "https://aylol-nest.vercel.app";
 const isCI = !!process.env.CI;
 
 // Specs that only make sense for the desktop header / layout.
+// Admin specs need a signed-in session; only the admin projects run them.
+const ADMIN_SPECS = ["**/admin.setup.ts", "**/admin.spec.ts"];
+
 const DESKTOP_ONLY = ["**/navigation.spec.ts", "**/theme.spec.ts", "**/i18n.spec.ts"];
 // Specs that should run on phones as well.
 const MOBILE_SPECS = [
@@ -50,17 +59,17 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } },
-      testIgnore: ["**/api.spec.ts", "**/mobile.spec.ts"],
+      testIgnore: ["**/api.spec.ts", "**/mobile.spec.ts", ...ADMIN_SPECS],
     },
     {
       name: "firefox",
       use: { ...devices["Desktop Firefox"], viewport: { width: 1440, height: 900 } },
-      testIgnore: ["**/api.spec.ts", "**/mobile.spec.ts", "**/a11y.spec.ts"],
+      testIgnore: ["**/api.spec.ts", "**/mobile.spec.ts", "**/a11y.spec.ts", ...ADMIN_SPECS],
     },
     {
       name: "webkit",
       use: { ...devices["Desktop Safari"], viewport: { width: 1440, height: 900 } },
-      testIgnore: ["**/api.spec.ts", "**/mobile.spec.ts", "**/a11y.spec.ts"],
+      testIgnore: ["**/api.spec.ts", "**/mobile.spec.ts", "**/a11y.spec.ts", ...ADMIN_SPECS],
     },
     // ---- Phones -----------------------------------------------------------
     {
@@ -74,6 +83,26 @@ export default defineConfig({
       use: { ...devices["iPhone 14"] },
       testMatch: MOBILE_SPECS,
       testIgnore: DESKTOP_ONLY,
+    },
+    // ---- Admin dashboard (signed in) -------------------------------------
+    // Set E2E_ADMIN_EMAIL / E2E_ADMIN_PASSWORD; skipped otherwise.
+    {
+      name: "admin-setup",
+      testMatch: ["**/admin.setup.ts"],
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "admin",
+      testMatch: ["**/admin.spec.ts"],
+      dependencies: ["admin-setup"],
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1440, height: 900 },
+        storageState: ADMIN_STATE,
+        // Keep the trace of the failing attempt itself, so a one-off error such as
+        // React #418 (hydration mismatch) is recorded even if the retry passes.
+        trace: "retain-on-first-failure",
+      },
     },
     // ---- HTTP API (no browser) -------------------------------------------
     {
