@@ -13,6 +13,7 @@ import ProductDetailsModal from "./ProductDetailsModal";
 import DeleteProductModal from "./DeleteProductModal";
 import ProductsTable from "./ProductsTable";
 import ExploreManager from "./ExploreManager";
+import { categoryOptions } from "@/lib/categories/options";
 import {
   ProductModal,
   ProductModalFocusContext,
@@ -237,9 +238,9 @@ export default function ProductsManager() {
               disabled={api.categoriesLoading}
             >
               <option value="">{t("allCategories")}</option>
-              {api.categories.map((category) => (
+              {categoryOptions(api.categories, language).map(({ category, label }) => (
                 <option key={category._id} value={category._id}>
-                  {category.name[language]}
+                  {label}
                 </option>
               ))}
             </ProductSelect>
