@@ -4,3 +4,7 @@ playwright-report/
 blob-report/
 playwright/.cache/
 .env.*
+!.env.example
+
+# Saved sign-in sessions (as sensitive as a password)
+.auth/

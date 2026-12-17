@@ -8,7 +8,7 @@ on:
         default: "https://aylol-nest.vercel.app"
       projects:
         description: "Playwright projects (space separated)"
-        default: "chromium mobile-chrome api"
+        default: "chromium mobile-chrome api admin"
   workflow_run:
     workflows: ["Aylol Nest Deploy"]
     types: [completed]
@@ -28,6 +28,9 @@ jobs:
         working-directory: ./e2e
     env:
       BASE_URL: ${{ github.event.inputs.base_url || 'https://aylol-nest.vercel.app' }}
+      # Admin dashboard tests are skipped when these secrets are not set.
+      E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -43,7 +46,7 @@ jobs:
 
       - name: Run tests
         run: |
-          PROJECTS="${{ github.event.inputs.projects || 'chromium mobile-chrome api' }}"
+          PROJECTS="${{ github.event.inputs.projects || 'chromium mobile-chrome api admin' }}"
           ARGS=""
           for p in $PROJECTS; do ARGS="$ARGS --project=$p"; done
           npx playwright test $ARGS

@@ -11,6 +11,7 @@ import {
   useProductUploadCoordinator,
 } from "@/hooks/admin/useProductImageUploads";
 import type { Category } from "@/types/category";
+import { categoryOptions } from "@/lib/categories/options";
 import type { Product, ProductInput, ProductUpdate } from "@/types/product";
 import type { ProductErrorCode } from "@/lib/products/client";
 import ProductImagesManager from "./ProductImagesManager";
@@ -150,9 +151,9 @@ export default function ProductFormModal({
                           {product.category.name[language]}
                         </option>
                       )}
-                    {categories.map((category) => (
+                    {categoryOptions(categories, language).map(({ category, label }) => (
                       <option key={category._id} value={category._id}>
-                        {category.name[language]}
+                        {label}
                         {category.isActive ? "" : ` (${t("inactive")})`}
                       </option>
                     ))}

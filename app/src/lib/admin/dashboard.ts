@@ -140,7 +140,8 @@ export async function getDashboardData() {
         },
       },
     ]),
-    User.countDocuments({ role: "customer" }),
+    // Match the customers page, which hides soft-deleted accounts.
+    User.countDocuments({ role: "customer", deletedAt: null }),
   ]);
 
   const orders = orderResult[0];
