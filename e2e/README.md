@@ -130,7 +130,8 @@ change an order status, so they are safe against production.
 
 ## CI
 
-`ci/e2e.yml` is a ready-made GitHub Actions workflow. Move it to
-`.github/workflows/e2e.yml` to enable it. It runs the suite after every successful
-Vercel deploy, daily, and on demand (Actions → "Aylol Nest E2E" → Run workflow), and
-uploads the HTML report as an artifact.
+The GitHub Actions workflow lives at `.github/workflows/e2e.yml`. It runs the suite
+after every successful "Aylol Nest Deploy" run, daily, and on demand (Actions →
+"Aylol Nest E2E" → Run workflow), and uploads the HTML report as an artifact.
+The admin tests run only when the `E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD`
+repository secrets are set.
