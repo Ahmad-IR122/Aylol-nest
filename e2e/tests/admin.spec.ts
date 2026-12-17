@@ -60,11 +60,16 @@ test.describe("Admin dashboard", () => {
     expect(sum).toBe(total);
   });
 
-  // Fixed on branch fix/admin-dashboard-counts-and-category-labels; change to `test` once deployed.
-  test.fixme("overview customer total matches the customers list", async ({ page }) => {
+  // Regression test: the overview used to count soft-deleted customers (#50).
+  test("overview customer total matches the customers list", async ({ page }) => {
     await page.goto("/en/admin/customers");
-    test.skip(!(await page.getByText("Page 1 of 1").isVisible()), "Customers list spans several pages");
-    const listed = await page.locator("table tbody tr").count();
+    // Count only visible rows: while Next.js streams the page, a hidden copy of
+    // the table (and its pager) briefly sits in the DOM.
+    const rows = page.locator("table tbody tr").locator("visible=true");
+    await expect(rows.first()).toBeVisible();
+    const pager = page.getByText(/^Page \d+ of \d+$/).locator("visible=true").first();
+    test.skip((await pager.innerText()).trim() !== "Page 1 of 1", "Customers list spans several pages");
+    const listed = await rows.count();
     await page.goto("/en/admin");
     const total = Number((await mainText(page)).match(/Total customers (\d+)/)?.[1]);
     expect(total).toBe(listed);
@@ -142,8 +147,8 @@ test.describe("Admin products", () => {
     expect(broken).toBe(0);
   });
 
-  // Fixed on branch fix/admin-dashboard-counts-and-category-labels; change to `test` once deployed.
-  test.fixme("category options in the product form have unique labels", async ({ page }) => {
+  // Regression test: same-named sub-categories used to be indistinguishable (#50).
+  test("category options in the product form have unique labels", async ({ page }) => {
     await page.goto("/en/admin/products");
     await page.getByRole("button", { name: "Add New Product" }).click();
     const select = page.getByRole("dialog").locator('select[name="category"]');
