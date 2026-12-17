@@ -146,7 +146,11 @@ test.describe("Admin products", () => {
   test.fixme("category options in the product form have unique labels", async ({ page }) => {
     await page.goto("/en/admin/products");
     await page.getByRole("button", { name: "Add New Product" }).click();
-    const labels = (await page.getByRole("dialog").locator('select[name="category"] option').allInnerTexts())
+    const select = page.getByRole("dialog").locator('select[name="category"]');
+    // The select shows a single "Loading categories…" option until the list arrives.
+    await expect(select).toBeEnabled();
+    await expect(select.locator("option")).not.toHaveCount(1);
+    const labels = (await select.locator("option").allInnerTexts())
       .map((l) => l.trim())
       .filter(Boolean);
     expect(new Set(labels).size).toBe(labels.length);

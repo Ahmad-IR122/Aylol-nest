@@ -89,6 +89,8 @@ export default defineConfig({
     {
       name: "admin-setup",
       testMatch: ["**/admin.setup.ts"],
+      // A retry would sign in again and send another verification email.
+      retries: 0,
       use: { ...devices["Desktop Chrome"] },
     },
     {

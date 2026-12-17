@@ -50,10 +50,15 @@ setup("sign in as admin", async ({ page }) => {
     } else {
       // A real inbox: with E2E_ADMIN_MANUAL_CODE=1 and --headed, type the emailed
       // code into the browser window yourself; the session is then saved for reuse.
-      setup.skip(
-        !process.env.E2E_ADMIN_MANUAL_CODE,
-        "Clerk asked for an email code. Use a +clerk_test email (code 424242), or run headed with E2E_ADMIN_MANUAL_CODE=1 and type the code yourself.",
-      );
+      // Fail (not skip) so the dependent admin tests are skipped with this reason,
+      // instead of each one crashing on a missing .auth/admin.json.
+      if (!process.env.E2E_ADMIN_MANUAL_CODE) {
+        throw new Error(
+          "Clerk asked for an emailed verification code. Either use a +clerk_test admin email " +
+            "(code 424242 is entered automatically), or sign in once by hand: " +
+            "E2E_ADMIN_MANUAL_CODE=1 npx playwright test --project=admin --headed --retries=0",
+        );
+      }
       console.log("Type the verification code from your email into the browser window (3 minutes)...");
       await expect(page).not.toHaveURL(/\/sign-in/, { timeout: 180_000 });
     }
