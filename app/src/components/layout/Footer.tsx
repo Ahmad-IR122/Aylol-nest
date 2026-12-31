@@ -8,7 +8,7 @@ const shopLinks = [
   { label: "girls", href: "/girls" },
   { label: "boys", href: "/boys" },
   { label: "babies", href: "/babies" },
-  { label: "newArrivals", href: "/newArrivals" },
+  { label: "newArrivals", href: "/new-arrivals" },
 ] as const;
 
 const serviceLinks = [

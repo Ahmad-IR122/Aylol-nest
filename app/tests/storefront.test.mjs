@@ -81,6 +81,7 @@ const {
   getStorefrontProduct,
   getRelatedProducts,
   getCategoryProducts,
+  getProductCollection,
   getExploreProducts,
 } = require("../src/lib/products/storefront.ts");
 const db = require("../src/lib/db/mongoose.ts");
@@ -563,6 +564,47 @@ test("detail failures remain server errors, related failures remain isolated, an
   );
 });
 
+function mockActiveCategories(categories) {
+  return mock.method(Category, "find", (filter) => {
+    assert.deepEqual(filter, { isActive: true });
+    return {
+      select() {
+        return this;
+      },
+      async lean() {
+        return categories.filter((item) => item.isActive);
+      },
+    };
+  });
+}
+
+test("a product breadcrumb finds its collection through active ancestors only", async () => {
+  const name = { en: "Boys Clothing", ar: "ملابس أولاد" };
+  const find = mockActiveCategories([
+    { _id: "boys", slug: "boys-clothing", parent: "kids", isActive: true, name },
+    { _id: "sets", slug: "boys-sets", parent: "boys", isActive: true, name },
+    { _id: "hidden", slug: "boys-hidden", parent: "boys", isActive: false, name },
+    { _id: "orphan", slug: "boys-orphan", parent: "hidden", isActive: true, name },
+    { _id: "loop-a", slug: "loop-a", parent: "loop-b", isActive: true, name },
+    { _id: "loop-b", slug: "loop-b", parent: "loop-a", isActive: true, name },
+  ]);
+  const collectionOf = (id) => getProductCollection({ category: id ? { id } : null });
+  assert.deepEqual(await collectionOf("boys"), { path: "/boys", name });
+  assert.deepEqual(await collectionOf("sets"), { path: "/boys", name });
+  assert.equal(find.mock.callCount(), 2, "one query regardless of depth");
+  for (const id of ["orphan", "loop-a", "unknown", null]) {
+    assert.equal(await collectionOf(id), null);
+  }
+});
+
+test("a breadcrumb lookup failure never breaks the product page", async () => {
+  mock.method(console, "error", () => {});
+  mock.method(db, "connectDB", async () => {
+    throw new Error("SECRET URI");
+  });
+  assert.equal(await getProductCollection({ category: { id: "boys" } }), null);
+});
+
 test("boys and girls listings include active descendants and exclude other or inactive branches", async () => {
   const categories = [
     {
@@ -595,22 +637,7 @@ test("boys and girls listings include active descendants and exclude other or in
       isActive: false,
     }),
   ];
-  mock.method(Category, "findOne", (filter) => ({
-    select() {
-      return this;
-    },
-    async lean() {
-      return categories.find((item) => item.slug === filter.slug && item.isActive) ?? null;
-    },
-  }));
-  mock.method(Category, "find", (filter) => ({
-    select() {
-      return this;
-    },
-    async lean() {
-      return categories.filter((item) => item.isActive && filter.parent.$in.includes(item.parent));
-    },
-  }));
+  mockActiveCategories(categories);
   const matching = (filter) =>
     products.filter((item) => item.isActive && filter.category.$in.includes(item.category._id));
   mock.method(Product, "countDocuments", async (filter) => matching(filter).length);

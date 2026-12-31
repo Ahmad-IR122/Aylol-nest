@@ -19,7 +19,10 @@
     "pagination": "Explore pages",
     "previous": "Previous",
     "next": "Next",
-    "pageOf": "Page {page} of {total}"
+    "pageOf": "Page {page} of {total}",
+    "aboutTitle": "Kids' clothing picked by Aylol Nest",
+    "about1": "Explore is our own selection of kids' clothing: pieces for boys, girls and babies that we think deserve a closer look. It is a good place to start if you want ideas for a new outfit or a gift, and you don't have a particular item in mind yet.",
+    "about2": "Open any product to see its photos, sizes, colors and current price. We deliver to the West Bank, Jerusalem and 48 Areas, and you pay in cash when your order arrives. To see everything we have, visit the boys', girls', babies' or new arrivals pages."
   },
   "AdminExplore": {
     "title": "Explore products",
@@ -55,7 +58,30 @@
     "pagination": "Product pages",
     "previous": "Previous",
     "next": "Next",
-    "pageOf": "Page {page} of {total}"
+    "pageOf": "Page {page} of {total}",
+    "pageTitle": "{title} – Page {page}",
+    "about": {
+      "boys": {
+        "title": "Boys' clothes for every day",
+        "p1": "Shop boys' clothing at Aylol Nest, from t-shirts and pants to matching sets that make getting dressed easier. Our kids' range runs up to 14 years, and every product page lists the sizes and colors that are in stock right now, so you can check your child's size before you order.",
+        "p2": "We deliver to the West Bank, Jerusalem and 48 Areas, and you pay in cash when your order arrives. The delivery fee for each area is shown on the product page. If a size isn't right, contact us with your order number and the size you need, and we will review your exchange request."
+      },
+      "girls": {
+        "title": "Girls' clothes for school, play and family days",
+        "p1": "Find girls' clothing at Aylol Nest, including dresses, tops and matching sets for ordinary days and special ones. Our kids' range runs up to 14 years. Choose a size on the product page to see which colors are available in it, along with the current price.",
+        "p2": "Orders are delivered to the West Bank, Jerusalem and 48 Areas, with cash on delivery, so there is no need to pay online. You can see the delivery fee for your area before you order. Need a different size? Send us your order number and we will help you with an exchange request."
+      },
+      "babies": {
+        "title": "Newborn and baby clothes for the first year",
+        "p1": "Dress your little one in newborn and baby clothes from Aylol Nest, including bodysuits and two-piece sets. Babies grow quickly, so check the age range listed on each product and pick the size that matches your baby now, or go one size up if you are buying a gift.",
+        "p2": "We deliver baby clothes to the West Bank, Jerusalem and 48 Areas, and you pay in cash when the order reaches you. Delivery fees are listed on every product page. If you are not sure which size to choose, send us a message before ordering and we will be happy to help."
+      },
+      "newArrivals": {
+        "title": "What's new in kids' clothing",
+        "p1": "This page brings together the latest kids' clothing added to Aylol Nest, with the newest pieces first. You will find new styles for boys, girls and babies in one place, from newborn sizes up to 14 years, with the current price and availability shown on every item.",
+        "p2": "Sizes and colors are limited to what is in stock, so it is worth checking back often. We deliver to the West Bank, Jerusalem and 48 Areas with cash on delivery. If you already know what you need, go straight to our boys', girls' or babies' pages to browse by collection."
+      }
+    }
   },
   "StoreBenefits": {
     "title": "Why shop with Aylol Nest",
@@ -74,7 +100,8 @@
     "heroDescription": "Discover adorable everyday styles for boys and girls, from newborn to 14 years.",
     "heroImageAlt": "Two children holding hands in a field at sunset",
     "shopBoys": "Shop Boys",
-    "shopGirls": "Shop Girls"
+    "shopGirls": "Shop Girls",
+    "heroKeyword": "Kids' Clothing for Boys and Girls"
   },
   "StorefrontProducts": {
     "featuredEyebrow": "THOUGHTFULLY SELECTED",

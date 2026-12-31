@@ -7,6 +7,7 @@ test.describe("Home page", () => {
 
   test("hero shows headline, description and image @smoke", async ({ page, home }) => {
     await expect(home.heroHeading).toHaveText(/Little Outfits,\s*Big Adventures\./);
+    await expect(home.heroHeading).toContainText("Kids' Clothing for Boys and Girls");
     await expect(page.getByText("from newborn to 14 years")).toBeVisible();
     await expect(
       page.getByRole("img", { name: "Two children holding hands in a field at sunset" }),
@@ -58,7 +59,7 @@ test.describe("Home page", () => {
 
   test("Explore Collection banner links to Explore", async ({ page, home }) => {
     await home.exploreCollection.click();
-    await expect(page).toHaveURL(/\/en\/explor$/);
+    await expect(page).toHaveURL(/\/en\/explore$/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Explore");
   });
 });

@@ -12,11 +12,11 @@ export const LOCALES = ["en", "ar"] as const;
 /** Public storefront pages: path, expected <title> start, expected <h1>. */
 export const PUBLIC_PAGES = [
   { path: "/en", title: /Aylol Nest/, h1: /Little Outfits/ },
-  { path: "/en/explor", title: /^Explore \| Aylol Nest/, h1: "Explore" },
+  { path: "/en/explore", title: /^Explore \| Aylol Nest/, h1: "Explore" },
   { path: "/en/boys", title: /^Boys Clothing \| Aylol Nest/, h1: "Boys Clothing" },
   { path: "/en/girls", title: /^Girls Clothing \| Aylol Nest/, h1: "Girls Clothing" },
   { path: "/en/babies", title: /^Babies Clothing \| Aylol Nest/, h1: "Newborn Clothing" },
-  { path: "/en/newArrivals", title: /^New Arrivals \| Aylol Nest/, h1: "New Arrivals" },
+  { path: "/en/new-arrivals", title: /^New Arrivals \| Aylol Nest/, h1: "New Arrivals" },
   { path: "/en/contact", title: /^Contact Us \| Aylol Nest/, h1: "Contact Us" },
   { path: "/en/faq", title: /^Frequently Asked Questions \| Aylol Nest/, h1: "Frequently Asked Questions" },
   { path: "/en/exchange-policy", title: /^Exchange policy \| Aylol Nest/, h1: "Exchange policy" },
@@ -29,8 +29,8 @@ export const CATEGORY_PAGES = [
   { path: "/en/boys", h1: "Boys Clothing" },
   { path: "/en/girls", h1: "Girls Clothing" },
   { path: "/en/babies", h1: "Newborn Clothing" },
-  { path: "/en/newArrivals", h1: "New Arrivals" },
-  { path: "/en/explor", h1: "Explore" },
+  { path: "/en/new-arrivals", h1: "New Arrivals" },
+  { path: "/en/explore", h1: "Explore" },
 ] as const;
 
 export const SHIPPING_REGIONS = [

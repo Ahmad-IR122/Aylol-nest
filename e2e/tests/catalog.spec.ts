@@ -35,7 +35,7 @@ test.describe("Category listings", () => {
   });
 
   test("every price on a listing is a positive shekel amount", async ({ page }) => {
-    await page.goto("/en/newArrivals");
+    await page.goto("/en/new-arrivals");
     await expect(productGrid(page).first()).toBeVisible();
     const prices = await productGrid(page)
       .getByText(/^₪[\d,.]+$/)

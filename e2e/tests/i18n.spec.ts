@@ -38,7 +38,7 @@ test.describe("Language switching (English ⇄ Arabic)", () => {
     await expect(page.getByText("اضافة الى السلة").first()).toBeVisible();
   });
 
-  for (const path of ["/ar/explor", "/ar/boys", "/ar/girls", "/ar/babies", "/ar/contact", "/ar/faq", "/ar/cart"]) {
+  for (const path of ["/ar/explore", "/ar/boys", "/ar/girls", "/ar/babies", "/ar/contact", "/ar/faq", "/ar/cart"]) {
     test(`${path} renders in Arabic with no English heading`, async ({ page }) => {
       const res = await page.goto(path);
       expect(res?.status()).toBeLessThan(400);

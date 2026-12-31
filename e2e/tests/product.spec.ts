@@ -20,6 +20,10 @@ test.describe("Product details page", () => {
 
   test("breadcrumb links back home", async ({ page, product }) => {
     await expect(product.breadcrumb).toContainText(PRODUCT.name);
+    await expect(product.breadcrumb.getByRole("link", { name: "Newborn Clothing" })).toHaveAttribute(
+      "href",
+      "/en/babies",
+    );
     await product.breadcrumb.getByRole("link", { name: "Home" }).click();
     await expect(page).toHaveURL(/\/en\/?$/);
   });

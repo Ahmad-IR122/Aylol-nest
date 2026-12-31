@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 
 type Props = {
@@ -11,27 +11,27 @@ type Props = {
 export function LanguageSwitcher({ onLanguageChange }: Props) {
   const locale = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
+  const otherLocale = locale === "ar" ? "en" : "ar";
 
-  const changeLanguage = () => {
-    router.replace(pathname, {
-      locale: locale === "ar" ? "en" : "ar",
-    });
-
-    onLanguageChange?.();
-  };
-
+  // A real link, so crawlers can discover the other language version.
   return (
     <Button
-      type="button"
       variant="ghost"
       size="sm"
-      onClick={changeLanguage}
-      // The accessible name must contain the visible text (WCAG 2.5.3).
-      aria-label={locale === "ar" ? "Switch to English" : "عربي – التبديل إلى العربية"}
+      asChild
       className="min-h-11 min-w-11 px-2 font-bold lg:min-h-7 lg:min-w-0 lg:px-2.5"
     >
-      {locale === "ar" ? "EN" : "عربي"}
+      <Link
+        href={pathname}
+        locale={otherLocale}
+        hrefLang={otherLocale}
+        replace
+        onClick={() => onLanguageChange?.()}
+        // The accessible name must contain the visible text (WCAG 2.5.3).
+        aria-label={locale === "ar" ? "Switch to English" : "عربي – التبديل إلى العربية"}
+      >
+        {locale === "ar" ? "EN" : "عربي"}
+      </Link>
     </Button>
   );
 }
