@@ -1,5 +1,6 @@
-import ComingSoon from "@/components/common/ComingSoon";
+import { notFound } from "next/navigation";
 
-export default function UnfinishedPage() {
-  return <ComingSoon />;
+/** Unknown storefront URLs answer 404 inside the store layout. */
+export default function UnknownPage() {
+  notFound();
 }

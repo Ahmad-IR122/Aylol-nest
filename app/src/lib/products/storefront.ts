@@ -304,6 +304,17 @@ export async function getNewArrivalProducts(page: number) {
   }
 }
 
+/** Every public product URL, for the sitemap. Errors propagate to the caller. */
+export async function getSitemapProducts() {
+  await connection();
+  const { connectDB } = await import("@/lib/db/mongoose");
+  await connectDB();
+  return Product.find({ isActive: true })
+    .select("slug updatedAt -_id")
+    .sort({ _id: 1 })
+    .lean<{ slug: string; updatedAt?: Date }[]>();
+}
+
 // React cache only deduplicates the page and metadata reads within one request.
 // It does not retain prices, inventory or product visibility between requests.
 export const getStorefrontProduct = cache(

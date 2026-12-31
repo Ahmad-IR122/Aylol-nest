@@ -20,5 +20,6 @@ export default clerkMiddleware(async (_auth, request) => {
 
 export const config = {
   // Dotted paths can still resolve to a storefront page or its error layout.
-  matcher: "/((?!_next(?:/|$)).*)",
+  // Crawler files skip the proxy: neither a locale prefix nor an auth redirect applies.
+  matcher: "/((?!_next(?:/|$)|robots\\.txt$|sitemap\\.xml$).*)",
 };
