@@ -801,5 +801,44 @@
     "phonePlaceholder": "e.g. 0591234567",
     "phoneHint": "Enter exactly 10 digits, starting with 059 or 056.",
     "identityMissing": "Changes were saved, but this customer's sign-in account was not found. The account remains inactive."
+  },
+  "Seo": {
+    "home": {
+      "title": "Kids' Clothing in Palestine, Newborn to 14",
+      "description": "Shop kids' clothing for boys, girls and newborns, up to 14 years. Delivery to the West Bank, Jerusalem and 48 Areas, with cash on delivery."
+    },
+    "explore": {
+      "title": "Kids' Clothing Picks and Gift Ideas",
+      "description": "Browse kids' clothing hand-picked by Aylol Nest: outfits and gift ideas for boys, girls and babies, with current prices, sizes and colors."
+    },
+    "boys": {
+      "title": "Boys' Clothes, Cash on Delivery",
+      "description": "T-shirts, pants and matching sets for boys, up to 14 years. Check the sizes and colors in stock, order online and pay in cash on delivery."
+    },
+    "girls": {
+      "title": "Girls' Clothes: Dresses, Sets & Tops",
+      "description": "Dresses, tops and matching sets for girls, up to 14 years. See sizes, colors and prices, order online and pay in cash on delivery."
+    },
+    "babies": {
+      "title": "Newborn & Baby Clothes",
+      "description": "Bodysuits and two-piece sets for newborns and babies in their first year. Order online and pay in cash when your order arrives."
+    },
+    "newArrivals": {
+      "title": "New Arrivals in Kids' Clothing",
+      "description": "The latest kids' clothing at Aylol Nest, newest first: new styles for boys, girls and babies, with current prices and available sizes."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Have a question about a size, an order or delivery? Send Aylol Nest a message and we will get back to you."
+    },
+    "faq": {
+      "title": "FAQ: Delivery, Sizes and Payment",
+      "description": "Answers about ordering from Aylol Nest: delivery areas and fees, cash on delivery, sizes from newborn to 14 years, and exchanges."
+    },
+    "exchangePolicy": {
+      "title": "Exchange Policy",
+      "description": "How to exchange an item from Aylol Nest: what to send us, how we review your request, and how we confirm availability and delivery fees."
+    },
+    "shareImageAlt": "Aylol Nest logo beside two children holding hands in a field at sunset"
   }
 }

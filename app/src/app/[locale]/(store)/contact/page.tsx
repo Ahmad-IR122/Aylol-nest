@@ -3,13 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/contact/ContactForm";
 import { contactConfig } from "@/lib/contact/config";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "ContactPage" });
-  return { title: t("title") };
+  return pageMetadata("contact", { locale, path: "/contact" });
 }
 
 export default async function ContactPage({ params }: Props) {

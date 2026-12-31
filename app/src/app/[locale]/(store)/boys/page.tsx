@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { CategoryProductPage, categoryPageNumber } from "@/components/products/CategoryProductPage";
 import { collections } from "@/lib/products/collections";
-import { listingMetadata } from "@/lib/seo/listing-metadata";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -11,11 +10,9 @@ type Props = {
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [{ locale }, { page }] = await Promise.all([params, searchParams]);
-  const t = await getTranslations({ locale, namespace: "CategoryProducts" });
-  return listingMetadata({
+  return pageMetadata("boys", {
     locale,
     path: collections.boys.path,
-    title: t("boys"),
     page: categoryPageNumber(page),
   });
 }
