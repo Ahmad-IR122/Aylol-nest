@@ -10,7 +10,7 @@ test.describe("Language switching (English ⇄ Arabic)", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "ar");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("الأسئلة الشائعة");
-    await expect(page).toHaveTitle(/ايلول نيست/);
+    await expect(page).toHaveTitle(/أيلول نيست/);
   });
 
   test("switching back to English restores LTR", async ({ page, header }) => {

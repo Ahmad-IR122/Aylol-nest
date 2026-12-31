@@ -58,6 +58,30 @@ test.describe("SEO & page quality", () => {
     });
   }
 
+  test("robots.txt is served directly and points to the sitemap", async ({ request }) => {
+    const response = await request.get("/robots.txt", {
+      maxRedirects: 0,
+      headers: { Accept: "text/html" },
+    });
+    expect(response.status()).toBe(200);
+    const body = await response.text();
+    expect(body).toMatch(/^Sitemap: https?:\/\/\S+\/sitemap\.xml$/m);
+    expect(body).not.toMatch(/^Disallow: \/$/m);
+  });
+
+  test("sitemap lists both languages of pages and products", async ({ request }) => {
+    const response = await request.get("/sitemap.xml", {
+      maxRedirects: 0,
+      headers: { Accept: "text/html" },
+    });
+    expect(response.status()).toBe(200);
+    const urls = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
+    expect(new Set(urls).size).toBe(urls.length);
+    for (const path of ["/en", "/ar", "/en/explore", "/ar/new-arrivals"]) expect(urls).toContain(path);
+    expect(urls.some((path) => path.startsWith("/en/products/"))).toBe(true);
+    expect(urls.some((path) => /admin|cart|checkout|sign-|orders/.test(path))).toBe(false);
+  });
+
   test("home page loads within a reasonable time", async ({ page }) => {
     await page.goto("/en", { waitUntil: "load" });
     const timing = await page.evaluate(() => {

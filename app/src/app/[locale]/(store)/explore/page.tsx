@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ProductCard } from "@/components/home/FeaturedProducts";
 import { Link } from "@/i18n/navigation";
@@ -28,6 +29,7 @@ export default async function ExplorePage({ params, searchParams }: Props) {
   ]);
   const page = categoryPageNumber(query.page);
   const data = await getExploreProducts({ page }, locale === "en" ? "en" : "ar");
+  if (!data.error && page > 1 && page > data.totalPages) notFound();
   const pageHref = (page: number) => (page > 1 ? `/explore?page=${page}` : "/explore");
 
   return (
@@ -37,7 +39,7 @@ export default async function ExplorePage({ params, searchParams }: Props) {
         <p className="mt-3 text-[#6B5D4F] dark:text-[#C9B8A4]">{t("description")}</p>
         {data.error || data.products.length === 0 ? (
           <p role="status" className="py-12 text-center text-[#6B5D4F] dark:text-[#C9B8A4]">
-            {t(data.error ? "loadError" : page > 1 ? "noPage" : "empty")}
+            {t(data.error ? "loadError" : "empty")}
           </p>
         ) : (
           <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">

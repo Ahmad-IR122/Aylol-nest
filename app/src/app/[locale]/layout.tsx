@@ -28,13 +28,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: {
-      default: isArabic ? "ايلول نيست | ملابس أطفال" : "Aylol Nest | Kids Clothing",
-      template: isArabic ? "%s | ايلول نيست" : "%s | Aylol Nest",
+      default: isArabic ? "أيلول نيست | ملابس أطفال" : "Aylol Nest | Kids Clothing",
+      template: isArabic ? "%s | أيلول نيست" : "%s | Aylol Nest",
     },
     description: isArabic
-      ? "ايلول نيست — ملابس جميلة ومريحة للأولاد والبنات، من حديثي الولادة حتى عمر 14 سنة."
+      ? "أيلول نيست — ملابس جميلة ومريحة للأولاد والبنات، من حديثي الولادة حتى عمر 14 سنة."
       : "Aylol Nest — Beautiful clothing for boys and girls, from newborn to 14 years old.",
-    applicationName: isArabic ? "ايلول نيست" : "Aylol Nest",
+    applicationName: isArabic ? "أيلول نيست" : "Aylol Nest",
   };
 }
 

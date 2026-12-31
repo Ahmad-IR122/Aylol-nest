@@ -14,7 +14,6 @@
     "title": "Explore",
     "description": "Discover pieces selected by Aylol Nest.",
     "empty": "No Explore products are available yet.",
-    "noPage": "There are no products on this page.",
     "loadError": "Explore products could not be loaded. Please try again later.",
     "pagination": "Explore pages",
     "previous": "Previous",
@@ -52,7 +51,6 @@
     "newArrivals": "New Arrivals",
     "newArrivalsDescription": "Discover the latest children's clothing collections from Aylol Nest.",
     "empty": "No products are available in this collection yet.",
-    "noPage": "There are no products on this page.",
     "loadError": "Products could not be loaded. Please try again later.",
     "loading": "Loading products",
     "pagination": "Product pages",
@@ -229,11 +227,11 @@
       "accountOrders": "Sign in and visit"
     }
   },
-  "ComingSoon": {
-    "eyebrow": "SOMETHING LOVELY IS ON ITS WAY",
-    "title": "Coming Soon",
-    "description": "We're preparing something special for your little ones. Stay tuned for beautiful new arrivals!",
-    "backHome": "Back to Home"
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for doesn't exist or may have moved.",
+    "backHome": "Back to Home",
+    "newArrivals": "See new arrivals"
   },
   "Cart": {
     "title": "Your bag",
