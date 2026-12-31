@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { JsonLd } from "@/components/common/JsonLd";
 import { ProductCard } from "@/components/home/FeaturedProducts";
 import ProductDetails from "@/components/products/ProductDetails";
 import { Link } from "@/i18n/navigation";
@@ -12,7 +13,9 @@ import {
   getRelatedProducts,
   getStorefrontProduct,
 } from "@/lib/products/storefront";
+import { buildMetadata } from "@/lib/seo/page-metadata";
 import { siteOrigin } from "@/lib/seo/site-origin";
+import { breadcrumbData, productData } from "@/lib/seo/structured-data";
 import { getShippingRegions } from "@/lib/shipping/server";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -28,29 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .trim()
     .slice(0, 160);
   const image = galleryImages(product.images, product.variants)[0];
-  const origin = siteOrigin();
-  const canonical = origin ? `${origin}/${language}/products/${product.slug}` : undefined;
-  return {
+  return buildMetadata({
+    locale: language,
+    path: `/products/${product.slug}`,
     title,
     description,
-    alternates: canonical
-      ? {
-          canonical,
-          languages: {
-            ar: `${origin}/ar/products/${product.slug}`,
-            en: `${origin}/en/products/${product.slug}`,
-          },
-        }
-      : undefined,
-    openGraph: {
-      title,
-      description,
-      type: "website",
-      locale: language === "ar" ? "ar_PS" : "en_US",
-      url: canonical,
-      images: image ? [{ url: image.url, alt: image.alt[language] || title }] : [],
-    },
-  };
+    image: image && { url: image.url, alt: image.alt[language] || title },
+  });
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -71,11 +58,24 @@ export default async function ProductPage({ params }: Props) {
       }),
   ]);
   const sizes = [...new Set(product.variants.map((variant) => variant.size))];
+  const origin = siteOrigin();
   const summaryClass =
     "flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-5 text-base font-semibold marker:content-none [&::-webkit-details-marker]:hidden";
 
   return (
     <main className="min-h-dvh bg-[#faf8f6] px-4 pt-6 pb-16 text-[#352d2b] sm:px-6 lg:px-8 dark:bg-[#171717] dark:text-[#f5efec]">
+      {origin && (
+        <>
+          <JsonLd data={productData(origin, language, product)} />
+          <JsonLd
+            data={breadcrumbData(origin, language, [
+              { name: t("home"), path: "" },
+              ...(collection ? [{ name: collection.name[language], path: collection.path }] : []),
+              { name: product.name[language] },
+            ])}
+          />
+        </>
+      )}
       <div className="mx-auto max-w-7xl">
         <nav
           aria-label={t("breadcrumb")}

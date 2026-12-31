@@ -11,15 +11,15 @@ export const LOCALES = ["en", "ar"] as const;
 
 /** Public storefront pages: path, expected <title> start, expected <h1>. */
 export const PUBLIC_PAGES = [
-  { path: "/en", title: /Aylol Nest/, h1: /Little Outfits/ },
-  { path: "/en/explore", title: /^Explore \| Aylol Nest/, h1: "Explore" },
-  { path: "/en/boys", title: /^Boys Clothing \| Aylol Nest/, h1: "Boys Clothing" },
-  { path: "/en/girls", title: /^Girls Clothing \| Aylol Nest/, h1: "Girls Clothing" },
-  { path: "/en/babies", title: /^Babies Clothing \| Aylol Nest/, h1: "Newborn Clothing" },
-  { path: "/en/new-arrivals", title: /^New Arrivals \| Aylol Nest/, h1: "New Arrivals" },
+  { path: "/en", title: /^Kids' Clothing in Palestine.* \| Aylol Nest/, h1: /Little Outfits/ },
+  { path: "/en/explore", title: /^Kids' Clothing Picks and Gift Ideas \| Aylol Nest/, h1: "Explore" },
+  { path: "/en/boys", title: /^Boys' Clothes, Cash on Delivery \| Aylol Nest/, h1: "Boys Clothing" },
+  { path: "/en/girls", title: /^Girls' Clothes: Dresses, Sets & Tops \| Aylol Nest/, h1: "Girls Clothing" },
+  { path: "/en/babies", title: /^Newborn & Baby Clothes \| Aylol Nest/, h1: "Newborn Clothing" },
+  { path: "/en/new-arrivals", title: /^New Arrivals in Kids' Clothing \| Aylol Nest/, h1: "New Arrivals" },
   { path: "/en/contact", title: /^Contact Us \| Aylol Nest/, h1: "Contact Us" },
-  { path: "/en/faq", title: /^Frequently Asked Questions \| Aylol Nest/, h1: "Frequently Asked Questions" },
-  { path: "/en/exchange-policy", title: /^Exchange policy \| Aylol Nest/, h1: "Exchange policy" },
+  { path: "/en/faq", title: /^FAQ: Delivery, Sizes and Payment \| Aylol Nest/, h1: "Frequently Asked Questions" },
+  { path: "/en/exchange-policy", title: /^Exchange Policy \| Aylol Nest/, h1: "Exchange policy" },
   { path: "/en/cart", title: /^Your bag \| Aylol Nest/, h1: "Your bag" },
   { path: `/en/products/${PRODUCT.slug}`, title: new RegExp(`^${PRODUCT.name} \\| Aylol Nest`), h1: PRODUCT.name },
 ] as const;

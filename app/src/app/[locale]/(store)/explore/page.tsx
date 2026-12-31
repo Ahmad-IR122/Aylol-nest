@@ -6,17 +6,15 @@ import { Link } from "@/i18n/navigation";
 import { categoryPageNumber } from "@/components/products/CategoryProductPage";
 import { ListingAbout } from "@/components/products/ListingAbout";
 import { getExploreProducts } from "@/lib/products/storefront";
-import { listingMetadata } from "@/lib/seo/listing-metadata";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
 type Params = Record<string, string | string[] | undefined>;
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<Params> };
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
-  const t = await getTranslations({ locale, namespace: "Explore" });
-  return listingMetadata({
+  return pageMetadata("explore", {
     locale,
     path: "/explore",
-    title: t("title"),
     page: categoryPageNumber(query.page),
   });
 }
