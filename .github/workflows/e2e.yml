@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       base_url:
-        description: "Site to test"
-        default: "https://aylol-nest.vercel.app"
+        description: "Site to test (empty: the live site)"
+        default: ""
       projects:
         description: "Playwright projects (space separated)"
         default: "chromium mobile-chrome api admin"
@@ -27,7 +27,8 @@ jobs:
       run:
         working-directory: ./e2e
     env:
-      BASE_URL: ${{ github.event.inputs.base_url || 'https://aylol-nest.vercel.app' }}
+      # Set the repository variable SITE_URL when the shop moves to its own domain.
+      BASE_URL: ${{ github.event.inputs.base_url || vars.SITE_URL || 'https://aylol-nest.vercel.app' }}
       # Admin dashboard tests are skipped when these secrets are not set.
       E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
       E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
