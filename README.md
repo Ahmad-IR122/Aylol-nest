@@ -284,6 +284,18 @@ npm run build
 npm run start
 ```
 
+### Moving to an own domain with Clerk production keys
+
+Clerk production keys only work on a domain you own, not on `*.vercel.app`. Do the steps in this order:
+
+1. Connect the domain in Vercel, create the Clerk production instance for it and add Clerk's DNS records.
+2. Give Clerk production its own Google OAuth credentials; development uses shared ones.
+3. Copy the accounts with `clerk migrate export clerk --instance dev`, then `clerk migrate import <export_run_id> --instance prod`. Passwords are not included; those users reset theirs or sign in with an emailed code.
+4. Copied accounts get new IDs. Run `npm run relink:clerk-users` in `app/` to preview the database change, then add `-- --apply`. It reads the production key from `CLERK_PRODUCTION_SECRET_KEY`.
+5. In Vercel, limit the existing Clerk variables to Preview and add the live keys for Production. Set `NEXT_PUBLIC_APP_URL` to the new domain and redeploy. The old address then redirects permanently.
+6. Add the Clerk production webhook (`/api/webhooks/clerk`: `user.created`, `user.updated`, `user.deleted`) only after step 4, or it creates duplicate customers.
+7. Set the GitHub repository variable `SITE_URL` to the new domain so the E2E workflow tests it.
+
 ## Project Roadmap
 
 - [x] Clerk authentication and localized sign-in/sign-up

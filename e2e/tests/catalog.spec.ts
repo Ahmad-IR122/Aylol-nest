@@ -67,16 +67,12 @@ test.describe("Pagination", () => {
     await expect(pager).toContainText(/Page 1 of \d+/);
   });
 
-  test("an out-of-range page shows a friendly empty message", async ({ page }) => {
-    await page.goto("/en/boys?page=99");
-    await expect(page.getByText("There are no products on this page.")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Previous" })).toBeVisible();
-  });
-
-  // Finding: the pager reads "Page 99 of 2" on an out-of-range page.
-  test.fixme("out-of-range page number is clamped or 404s", async ({ page }) => {
-    await page.goto("/en/boys?page=99");
-    await expect(page.getByText("Page 99 of")).toHaveCount(0);
+  test("an out-of-range page is not found and stays out of search results", async ({ page }) => {
+    for (const path of ["/en/boys?page=99", "/en/explore?page=99"]) {
+      await page.goto(path);
+      await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
+      await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
+    }
   });
 
   test("invalid page parameter does not crash the listing", async ({ page }) => {

@@ -18,7 +18,8 @@ export class Header {
     this.menuToggle = this.root.getByRole("button", { name: "Toggle menu" });
     // Plain CSS on purpose: while the bag drawer (a modal) is open, Radix marks the
     // header aria-hidden, so getByRole("banner") would no longer find it.
-    this.bagLink = page.locator('header a[href$="/cart"][aria-label]').first();
+    // On the bag page the language link also ends in /cart; hreflang tells them apart.
+    this.bagLink = page.locator('header a[href$="/cart"][aria-label]:not([hreflang])').first();
     this.signInLink = this.root.getByRole("link", { name: /^(Sign In|تسجيل الدخول)$/ }).first();
   }
 

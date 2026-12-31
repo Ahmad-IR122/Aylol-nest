@@ -98,17 +98,17 @@ test.describe("Error and fallback pages", () => {
     await expect(page).toHaveURL(/\/en\/?$/);
   });
 
-  test("unknown storefront URL shows the Coming Soon page", async ({ page }) => {
-    await page.goto("/en/this-page-does-not-exist-e2e");
-    await expect(page.getByRole("heading", { name: "Coming Soon" })).toBeVisible();
-    await page.getByRole("link", { name: "Back to Home" }).click();
-    await expect(page).toHaveURL(/\/en\/?$/);
-  });
-
-  // Finding: unknown URLs answer HTTP 200 (soft 404), which search engines index.
-  // Flip to `test` once the catch-all route returns notFound().
-  test.fixme("unknown storefront URL returns HTTP 404", async ({ page }) => {
-    const response = await page.goto("/en/this-page-does-not-exist-e2e");
-    expect(response?.status()).toBe(404);
-  });
+  for (const [locale, heading] of [
+    ["en", "Page not found"],
+    ["ar", "الصفحة غير موجودة"],
+  ]) {
+    test(`unknown storefront URL returns HTTP 404 (${locale})`, async ({ page, header }) => {
+      const response = await page.goto(`/${locale}/this-page-does-not-exist-e2e`);
+      expect(response?.status()).toBe(404);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+      await expect(header.logo).toBeVisible();
+      await page.locator("main").getByRole("link").first().click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/?$`));
+    });
+  }
 });

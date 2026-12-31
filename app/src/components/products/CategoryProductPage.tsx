@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { ProductCard } from "@/components/home/FeaturedProducts";
 import { Link } from "@/i18n/navigation";
@@ -21,6 +22,8 @@ export async function CategoryProductPage({
       : getCategoryProducts(collections[collection].categorySlug, page),
     getTranslations({ locale, namespace: "CategoryProducts" }),
   ]);
+  // Page 1 may be empty; any other page must exist.
+  if (!data.error && page > 1 && page > data.totalPages) notFound();
   const title = data.title?.[locale as HomeLocale] || t(collection);
   const description =
     data.description?.[locale as HomeLocale] ||
@@ -41,7 +44,7 @@ export async function CategoryProductPage({
         {description && <p className="mb-10 text-[#6B5D4F] dark:text-[#C9B8A4]">{description}</p>}
         {data.error || data.products.length === 0 ? (
           <p role="status" className="py-12 text-center text-[#6B5D4F] dark:text-[#C9B8A4]">
-            {t(data.error ? "loadError" : page > 1 ? "noPage" : "empty")}
+            {t(data.error ? "loadError" : "empty")}
           </p>
         ) : (
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
