@@ -7,21 +7,15 @@ import ProductDetails from "@/components/products/ProductDetails";
 import { Link } from "@/i18n/navigation";
 import type { HomeLocale } from "@/lib/home-data";
 import { galleryImages } from "@/lib/products/selection";
-import { getRelatedProducts, getStorefrontProduct } from "@/lib/products/storefront";
+import {
+  getProductCollection,
+  getRelatedProducts,
+  getStorefrontProduct,
+} from "@/lib/products/storefront";
+import { siteOrigin } from "@/lib/seo/site-origin";
 import { getShippingRegions } from "@/lib/shipping/server";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
-
-function appOrigin() {
-  try {
-    const url = new URL(process.env.NEXT_PUBLIC_APP_URL ?? "");
-    if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password) {
-      return url.origin;
-    }
-  } catch {
-    // Omit canonical URLs until a real application URL is configured.
-  }
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
@@ -34,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .trim()
     .slice(0, 160);
   const image = galleryImages(product.images, product.variants)[0];
-  const origin = appOrigin();
+  const origin = siteOrigin();
   const canonical = origin ? `${origin}/${language}/products/${product.slug}` : undefined;
   return {
     title,
@@ -64,8 +58,9 @@ export default async function ProductPage({ params }: Props) {
   const product = await getStorefrontProduct(slug);
   if (!product) notFound();
   const language: HomeLocale = locale === "ar" ? "ar" : "en";
-  const [related, t, format, delivery] = await Promise.all([
+  const [related, collection, t, format, delivery] = await Promise.all([
     getRelatedProducts(product),
+    getProductCollection(product),
     getTranslations({ locale, namespace: "ProductDetails" }),
     getFormatter({ locale }),
     getShippingRegions()
@@ -98,6 +93,21 @@ export default async function ProductPage({ params }: Props) {
             <li aria-hidden="true">
               <ChevronRight className="size-3 rtl:rotate-180" />
             </li>
+            {collection && (
+              <>
+                <li>
+                  <Link
+                    href={collection.path}
+                    className="inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline"
+                  >
+                    {collection.name[language]}
+                  </Link>
+                </li>
+                <li aria-hidden="true">
+                  <ChevronRight className="size-3 rtl:rotate-180" />
+                </li>
+              </>
+            )}
             <li
               aria-current="page"
               className="max-w-full wrap-anywhere text-[#352d2b] dark:text-[#f5efec]"

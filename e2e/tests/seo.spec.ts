@@ -34,6 +34,30 @@ test.describe("SEO & page quality", () => {
     expect(titles.size).toBe(hrefs.length);
   });
 
+  for (const [from, to] of [
+    ["/en/explor", "/en/explore"],
+    ["/ar/newArrivals?page=2", "/ar/new-arrivals?page=2"],
+  ]) {
+    test(`${from} permanently redirects to ${to}`, async ({ request }) => {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status()).toBe(308);
+      expect(response.headers().location).toMatch(new RegExp(`${to.replace("?", "\\?")}$`));
+    });
+  }
+
+  test("each listing page has its own title and canonical", async ({ page }) => {
+    await page.goto("/en/boys?page=2");
+    await expect(page).toHaveTitle("Boys Clothing – Page 2 | Aylol Nest");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/en\/boys\?page=2$/);
+  });
+
+  for (const path of ["/en/cart", "/en/sign-in", "/en/sign-up"]) {
+    test(`${path} is kept out of search results`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    });
+  }
+
   test("home page loads within a reasonable time", async ({ page }) => {
     await page.goto("/en", { waitUntil: "load" });
     const timing = await page.evaluate(() => {

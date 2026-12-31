@@ -3,8 +3,8 @@ import { ProductCard } from "@/components/home/FeaturedProducts";
 import { Link } from "@/i18n/navigation";
 import { getCategoryProducts, getNewArrivalProducts } from "@/lib/products/storefront";
 import type { HomeLocale } from "@/lib/home-data";
-
-type Collection = "boys" | "girls" | "babies" | "newArrivals";
+import { collections, type Collection } from "@/lib/products/collections";
+import { ListingAbout } from "@/components/products/ListingAbout";
 
 export async function CategoryProductPage({
   collection,
@@ -18,10 +18,7 @@ export async function CategoryProductPage({
   const [data, t] = await Promise.all([
     collection === "newArrivals"
       ? getNewArrivalProducts(page)
-      : getCategoryProducts(
-          collection === "babies" ? "newborn-clothing" : `${collection}-clothing`,
-          page,
-        ),
+      : getCategoryProducts(collections[collection].categorySlug, page),
     getTranslations({ locale, namespace: "CategoryProducts" }),
   ]);
   const title = data.title?.[locale as HomeLocale] || t(collection);
@@ -32,7 +29,7 @@ export async function CategoryProductPage({
       : collection === "newArrivals"
         ? t("newArrivalsDescription")
         : "");
-  const basePath = `/${collection}`;
+  const basePath = collections[collection].path;
   const pageHref = (number: number) => (number === 1 ? basePath : `${basePath}?page=${number}`);
 
   return (
@@ -76,6 +73,12 @@ export async function CategoryProductPage({
               </Link>
             )}
           </nav>
+        )}
+        {page === 1 && (
+          <ListingAbout
+            title={t(`about.${collection}.title`)}
+            paragraphs={[t(`about.${collection}.p1`), t(`about.${collection}.p2`)]}
+          />
         )}
       </div>
     </main>

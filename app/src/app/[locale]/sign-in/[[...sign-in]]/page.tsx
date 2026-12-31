@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { SignIn } from "@clerk/nextjs";
 import { productReturnPath } from "@/lib/auth/product-return";
 
@@ -5,6 +6,8 @@ type Props = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ returnTo?: string | string[] }>;
 };
+
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function SignInPage({ params, searchParams }: Props) {
   const { locale } = await params;

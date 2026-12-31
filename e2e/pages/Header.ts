@@ -26,9 +26,9 @@ export class Header {
     return this.desktopNav.getByRole("link", { name, exact: typeof name === "string" });
   }
 
-  /** The language switch is a button whose label is in the *other* language. */
+  /** The language switch is a link whose label is in the *other* language. */
   languageSwitch(): Locator {
-    return this.root.getByRole("button", { name: /التبديل إلى العربية|Switch to English/ });
+    return this.root.getByRole("link", { name: /التبديل إلى العربية|Switch to English/ });
   }
 
   async bagCount(): Promise<number> {

@@ -55,8 +55,11 @@ export default function HeroSection() {
             AYLOL NEST
           </p>
           <h1 className="text-4xl leading-[1.12] font-bold text-white sm:text-5xl lg:text-[3.5rem]">
-            <span className="block">{t("heroLine1")}</span>
-            <span className="block">{t("heroLine2")}</span>
+            <span className="block">{t("heroLine1")}</span>{" "}
+            <span className="block">{t("heroLine2")}</span>{" "}
+            <span className="mt-3 block text-xl leading-snug font-semibold text-[#E8DED4] sm:text-2xl">
+              {t("heroKeyword")}
+            </span>
           </h1>
           <p className="mt-4 max-w-md text-sm leading-7 text-[#E8DED4] sm:text-base">
             {t("heroDescription")}

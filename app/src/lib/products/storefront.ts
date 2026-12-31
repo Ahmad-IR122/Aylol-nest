@@ -2,9 +2,11 @@ import "server-only";
 
 import { cache } from "react";
 import { connection } from "next/server";
+import type { Types } from "mongoose";
 import { Category, type ICategory } from "@/models/Category";
 import { Product, type IProduct } from "@/models/Product";
 import type { HomeProduct } from "@/lib/home-data";
+import { collections, type CollectionCategorySlug } from "@/lib/products/collections";
 import type { LocalizedText } from "@/types/category";
 import type { StorefrontImage, StorefrontProduct } from "@/types/storefront";
 import { ExploreSelection } from "@/models/ExploreSelection";
@@ -216,33 +218,40 @@ export async function getExploreProducts(filters: ExploreFilters, locale: "ar" |
   }
 }
 
-export async function getCategoryProducts(
-  slug: "boys-clothing" | "girls-clothing" | "newborn-clothing",
-  page: number,
-) {
+type CategoryNode = Pick<ICategory, "name" | "slug" | "description"> & {
+  _id: Types.ObjectId;
+  parent?: Types.ObjectId | null;
+};
+
+/**
+ * The category tree is small, so one query replaces a round trip per level.
+ * Inactive categories are absent, which also detaches everything below them.
+ */
+function queryActiveCategories() {
+  return Category.find({ isActive: true })
+    .select("_id slug name description parent")
+    .lean<CategoryNode[]>();
+}
+
+export async function getCategoryProducts(slug: CollectionCategorySlug, page: number) {
   await connection();
   try {
     const { connectDB } = await import("@/lib/db/mongoose");
     await connectDB();
-    const root = await Category.findOne({ slug, isActive: true })
-      .select("_id name description")
-      .lean();
+    const categories = await queryActiveCategories();
+    const root = categories.find((category) => category.slug === slug);
     if (!root) return { title: null, description: null, products: [], totalPages: 0, error: false };
 
     const ids = [root._id];
     const visited = new Set([root._id.toString()]);
-    let frontier = [root._id];
-    while (frontier.length) {
-      const children = await Category.find({ parent: { $in: frontier }, isActive: true })
-        .select("_id")
-        .lean();
-      frontier = children.flatMap((child) => {
-        const id = child._id.toString();
-        if (visited.has(id)) return [];
+    // `ids` grows while it is walked, so every active descendant is reached once.
+    for (const parentId of ids) {
+      for (const category of categories) {
+        const id = category._id.toString();
+        if (visited.has(id) || category.parent?.toString() !== parentId.toString()) continue;
         visited.add(id);
-        return [child._id];
-      });
-      ids.push(...frontier);
+        ids.push(category._id);
+      }
     }
 
     const filter = { category: { $in: ids } };
@@ -364,6 +373,39 @@ export const getStorefrontProduct = cache(
     }
   },
 );
+
+/** The collection page that lists this product, used for its breadcrumb. */
+export async function getProductCollection(
+  product: Pick<StorefrontProduct, "category">,
+): Promise<{ path: string; name: LocalizedText } | null> {
+  await connection();
+  if (!product.category) return null;
+  try {
+    const { connectDB } = await import("@/lib/db/mongoose");
+    await connectDB();
+    const categories = new Map(
+      (await queryActiveCategories()).map((category) => [category._id.toString(), category]),
+    );
+    const visited = new Set<string>();
+    let id: string | undefined = product.category.id;
+    while (id && !visited.has(id)) {
+      visited.add(id);
+      const category = categories.get(id);
+      const match = Object.values(collections).find(
+        ({ categorySlug }) => categorySlug !== null && categorySlug === category?.slug,
+      );
+      if (category && match) return { path: match.path, name: localized(category.name) };
+      id = category?.parent?.toString();
+    }
+    return null;
+  } catch (error) {
+    console.error(
+      "Product collection could not be loaded:",
+      error instanceof Error ? error.name : "UnknownError",
+    );
+    return null;
+  }
+}
 
 export async function getRelatedProducts(product: StorefrontProduct): Promise<StorefrontProducts> {
   await connection();

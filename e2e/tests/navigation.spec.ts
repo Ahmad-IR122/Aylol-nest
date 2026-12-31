@@ -6,7 +6,7 @@ test.describe("Header navigation (desktop)", () => {
   });
 
   const links = [
-    { name: "Explore", url: /\/en\/explor$/, h1: "Explore" },
+    { name: "Explore", url: /\/en\/explore$/, h1: "Explore" },
     { name: "Boys", url: /\/en\/boys$/, h1: "Boys Clothing" },
     { name: "Girls", url: /\/en\/girls$/, h1: "Girls Clothing" },
     { name: "Babies", url: /\/en\/babies$/, h1: "Newborn Clothing" },
@@ -55,7 +55,7 @@ test.describe("Footer", () => {
     { name: "Girls", url: /\/en\/girls$/ },
     { name: "Boys", url: /\/en\/boys$/ },
     { name: "Babies", url: /\/en\/babies$/ },
-    { name: "New Arrivals", url: /\/en\/newArrivals$/ },
+    { name: "New Arrivals", url: /\/en\/new-arrivals$/ },
     { name: "Contact Us", url: /\/en\/contact$/ },
     { name: "FAQs", url: /\/en\/faq$/ },
     { name: "Returns & Refunds", url: /\/en\/exchange-policy$/ },
